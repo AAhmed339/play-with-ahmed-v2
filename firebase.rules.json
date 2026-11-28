@@ -1,0 +1,26 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "letterRooms": {
+      "$room": {
+        ".read": "auth != null && (data.child('host').val() === auth.uid || data.child('players').child(auth.uid).exists())",
+        "host": {
+          ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+        },
+        "players": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('letterRooms').child($room).child('host').exists()",
+            ".validate": "newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length <= 24"
+          }
+        },
+        "state": {
+          ".write": "auth != null && root.child('letterRooms').child($room).child('host').val() === auth.uid"
+        },
+        "buzz": {
+          ".write": "auth != null && (root.child('letterRooms').child($room).child('host').val() === auth.uid || (!data.exists() && newData.child('uid').val() === auth.uid && root.child('letterRooms').child($room).child('players').child(auth.uid).exists() && root.child('letterRooms').child($room).child('state').child('open').val() === true && newData.child('round').val() === root.child('letterRooms').child($room).child('state').child('round').val()))"
+        }
+      }
+    }
+  }
+}
