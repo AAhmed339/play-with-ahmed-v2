@@ -7,7 +7,7 @@
 .guessPair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}.guessCard{margin:0;background:#26253d;border:1px solid #b49af744;border-radius:22px;padding:16px;text-align:center}.guessCard img{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:1;object-fit:contain;border-radius:16px;margin:12px auto;background:#e9dcff}.guessCard figcaption{font-size:16px;color:#d4d0e9}.guessCard strong{font-size:23px}.guessHidden{border:2px dashed #a6d66666;border-radius:24px;background:linear-gradient(145deg,#2b3540,#191e31);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}.guessHidden>span{font-size:100px;font-weight:900;line-height:1.3;color:#c1f66c}.yesnoHint{display:flex;gap:12px;margin:12px}.yesnoHint b{background:#ffffff0c;padding:8px 22px;border-radius:14px}.guessArena .answerform{margin-top:12px}@media(max-width:600px){.guessPair{gap:10px}.guessCard{padding:9px}.guessCard strong{font-size:19px}.guessCard figcaption{font-size:14px}.guessHidden{padding:10px}.guessHidden>span{font-size:65px}.guessHidden p{font-size:14px}.yesnoHint b{padding:5px 10px}}
 
 .demoIntro{margin:22px auto;max-width:1000px}.demoIntro select{max-width:560px}.demoIntro p{line-height:1.9}.demoIntro .actions{margin-top:18px}.demoIntro+.arena{max-width:1000px;margin:auto}@media(max-width:600px){.demoIntro .actions{display:grid;grid-template-columns:1fr}.demoIntro select{width:100%}}
-</style><style>#platform-return{display:block!important;position:relative!important;width:max-content;max-width:90%;margin:12px auto!important;padding:10px 22px;border:2px solid #d4c4e9;border-radius:999px;background:white;color:#7045a0;font:inherit;text-decoration:none;text-align:center;z-index:9999}</style></head><body><a id="platform-return" href="./index.html?v=6" aria-label="الرجوع إلى منصة الألعاب">اختيار لعبة أخرى</a><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="modal"></dialog><script type="module">import {createDemo} from '/demo-engine.js';
+</style><style>#platform-return{display:block!important;position:relative!important;width:max-content;max-width:90%;margin:12px auto!important;padding:10px 22px;border:2px solid #d4c4e9;border-radius:999px;background:white;color:#7045a0;font:inherit;text-decoration:none;text-align:center;z-index:9999}</style></head><body><a id="platform-return" href="./index.html?v=6" aria-label="الرجوع إلى منصة الألعاب">اختيار لعبة أخرى</a><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="modal"></dialog><script type="module">function createDemo(){throw new Error('التجربة الفردية غير متاحة حاليًا — محرك اللعبة قيد الاستكمال');}
 let demo=null,demoSaved=null;
 const gameIconPaths={
 guess:'<rect x="1" y="3" width="9" height="18" rx="2"/><rect x="14" y="3" width="9" height="18" rx="2"/><path d="m3 15 2-3 3 4m8-7a2 2 0 1 1 3 2v2m0 3v.1M9 1h6m0 22H9"/>',
@@ -177,7 +177,7 @@ document.addEventListener('click',async e=>{if(e.target.closest('[data-mafia-dea
 
 function startDemo(id){
  if(!demo)demoSaved={session,state,page};
- demo=createDemo(id);session=null;state=null;page='room';lastSignature='';modal.close();update(demo.read());
+ try{demo=createDemo(id)}catch(e){toast(e.message);return;}session=null;state=null;page='room';lastSignature='';modal.close();update(demo.read());
 }
 function exitDemo(){const old=demoSaved;demo=null;demoSaved=null;session=old?.session||null;state=old?.state||null;page='home';lastSignature='';modal.close();render();}
 function demoPage(){
@@ -194,4 +194,4 @@ document.addEventListener('click',e=>{
  if(el.dataset.start){e.stopImmediatePropagation();startDemo(el.dataset.start);return;}
  if(el.dataset.action==='judge'){e.stopImmediatePropagation();show(`<h2>تقييم الأداء التجريبي</h2><p>اختيار النتيجة فقط؛ لا تُضاف نقاط.</p>${state.teams.map(t=>`<button data-award="${t.id}">${esc(t.name)}</button>`).join('')}<button data-award="none">إنهاء بلا فائز</button>`);}
 },true);
-</script><script type="module">import { mountAutoSiteWidget } from "/_sites/dispatch-assets/sites-widget.js";mountAutoSiteWidget({"kind":"auto","toolbarOrigin":null,"viewerRemixEnabled":false,"invitationBanner":true,"mobileEnabled":false,"environment":"production","chatgptOrigin":"https://chatgpt.com","locale":"ar","accountId":"personal","projectId":"appgprj_6b05993122f08191bf63afd5456952a6","projectTitle":"لَمّة أحمد | منصة ألعاب الجمعات"});</script></body></html>
+</script></body></html>
