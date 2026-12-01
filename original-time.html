@@ -20,7 +20,7 @@ try{session=JSON.parse(sessionStorage.getItem('time-stages-session'))}catch{}
 function save(s){session=s;try{sessionStorage.setItem('time-stages-session',JSON.stringify(s))}catch{}}
 function show(id){if(id!=='solo'){soloOpen=false;soloRunning=false;if(soloFrame!==null)cancelAnimationFrame(soloFrame);soloFrame=null}for(const x of ['home','roles','solo','create','join','host','player'])$(x).classList.toggle('hidden',x!==id);$('frame').classList.toggle('wide',id==='host')}
 function message(t){$('notice').textContent=t||''}
-async function api(action,extra={}){const res=await fetch('/api/game',{signal:AbortSignal.timeout(10000),method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...session,action,...extra})});const data=await res.json();if(!res.ok){const e=new Error(data.error);e.gone=data.gone;e.status=res.status;throw e}return data}
+async function api(action,extra={}){const res=await fetch('/api/game',{signal:AbortSignal.timeout(10000),method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...session,action,...extra})});if(!res.headers.get('content-type')?.includes('application/json'))throw new Error('خدمة الغرف الجماعية غير متصلة حاليًا. يمكنك استخدام التجربة الفردية دون غرفة.');const data=await res.json();if(!res.ok){const e=new Error(data.error);e.gone=data.gone;e.status=res.status;throw e}return data}
 function confirmAction(t,fn){$('dialogText').textContent=t;pending=fn;$('dialog').showModal()}
 $('yes').onclick=()=>{const fn=pending;pending=null;$('dialog').close();fn?.()};$('no').onclick=()=>{$('dialog').close();pending=null};
 function fmt(ms){const n=Math.floor(Math.max(0,ms)/10);return String(Math.floor(n/100)).padStart(2,'0')+'.'+String(n%100).padStart(2,'0')}
