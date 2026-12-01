@@ -1,18 +1,774 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24134c"><link rel="manifest" href="manifest.json"><title>Play with Ahmed 2.0</title><style> *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#49318a,#17112e 75%);color:white;font-family:Tahoma,Arial,sans-serif;min-height:100vh}main{max-width:900px;margin:auto;padding:24px}h1{font-size:clamp(32px,7vw,70px);text-align:center;line-height:1;margin:30px 0;text-shadow:0 5px #6126a0}h1 b{color:#ffc629}h2{text-align:center}p{line-height:1.8}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}button,input,select{font:inherit;padding:14px;border-radius:14px;border:0}button{cursor:pointer;background:#ffc629;color:#24134c;font-weight:bold;margin:5px;touch-action:manipulation}button:disabled{opacity:.5}.tile{min-height:150px;border-radius:24px;padding:20px;text-align:center;color:white;background:#7544b7}.tile:nth-child(1){background:#bc6025}.tile:nth-child(3){background:#5149a9}.tile:nth-child(4){background:#245e50}.symbol{font-size:44px;display:block}.panel{background:#ffffff12;border:1px solid #ffffff30;padding:22px;border-radius:24px;text-align:center}#readout{font-size:48px;font-variant-numeric:tabular-nums}.back{background:#ffffff20;color:white}input{max-width:100%;margin:8px}small{color:#e1d6fa}button.big{min-height:100px;min-width:150px;font-size:24px}.tile{margin:0;min-height:170px;font-size:21px}.tile:hover{filter:brightness(1.15)}#tap{border-radius:50%;width:150px;height:150px;background:#ff8b24;box-shadow:0 7px #a94a13}#readout{font-size:64px} @media(max-width:480px){main{padding:12px}.tile{padding:10px;font-size:16px;min-height:130px}.symbol{font-size:32px}.panel{padding:14px}}</style><main><header><button class="back" onclick="home()">↩ الرئيسية</button><h1 dir="ltr">PLAY WITH<br><b>AHMED</b></h1></header><section id="app"></section></main><script>
-const app=document.querySelector('#app');let token=0,space=null;
-function page(s){token++;space=null;app.innerHTML=s}
-function home(){document.querySelector('header .back').hidden=true;page('<p style="text-align:center">أربع تجارب، ورابط واحد للّمة</p><div class="grid">'+[['⏱️','تحدي الوقت','timeMenu'],['حـروف','لعبة الحروف','letters'],['🔴🟢🔵','تحدي الأزرار','buzz'],['🧩','منصة لمّة أحمد','party']].map(x=>'<button class="tile" onclick="'+x[2]+'()"><span class="symbol">'+x[0]+'</span>'+x[1]+'</button>').join('')+'</div><p><small>نسخة أولية للتجربة الفردية واللعب على جهاز واحد. غرفة الحروف متاحة للتجربة؛ بقية الغرف غير مفعّلة.</small></p>')}
-function panel(title,body){document.querySelector('header .back').hidden=false;page('<div class="panel"><h2>'+title+'</h2>'+body+'</div>')}
-function timeMenu(){panel('⏱️ تحدي الوقت','<button onclick="timer(1)">الوقت المستهدف</button><button onclick="timer(2)">تخمين وقت القائد</button><button onclick="timer(3)">سيف عشر ثوانٍ</button>')}
-function timer(mode){panel('تحدي الوقت','<button class="back" onclick="timeMenu()">↩ رجوع</button><p>'+['','حدد الوقت المستهدف بالثواني ثم حاول إيقاف المؤقت عنده','القائد يوقف المؤقت واللاعبون يخمنون الوقت','يتناوب اللاعبون على الضغط، من يتجاوز عشر ثوانٍ يخسر'][mode]+'</p>'+(mode===1?'<input id="target" type="number" min=".1" step=".01" value="1.11" aria-label="الوقت المستهدف بالثواني">':'')+'<div id="readout">0.00</div><button class="big" id="tap">ابدأ</button><button onclick="timer('+mode+')">إعادة</button><p id="msg"></p>');let start=null,elapsed=0,turn=1,target=0;const t=token;let tap=document.querySelector('#tap'),out=document.querySelector('#readout'),msg=document.querySelector('#msg');function act(){if(start===null){if(mode===1){const field=document.querySelector('#target');target=Number(field.value);if(!Number.isFinite(target)||target<.1){msg.textContent='أدخل وقتاً صحيحاً لا يقل عن 0.1 ثانية';return}field.disabled=true}start=performance.now();tap.textContent='إيقاف';out.textContent='؟';msg.textContent=''}else{elapsed=(performance.now()-start)/1000;start=null;if(mode===3){out.textContent=elapsed.toFixed(2);msg.textContent=elapsed>=10?'اللاعب '+turn+' خارج اللعبة':'دور اللاعب '+(++turn);if(elapsed>=10){tap.disabled=true;space=null}else{start=performance.now()-elapsed*1000;tap.textContent='اضغط'}}else{out.textContent=mode===2?'مخفي':elapsed.toFixed(2);msg.textContent=mode===1?'الفارق: '+Math.abs(elapsed-target).toFixed(2)+' ثانية':'اطلب التخمين ثم اكشف النتيجة';if(mode===1){document.querySelector('#target').disabled=false;const diff=Math.abs(elapsed-target);const key='best-time-'+target;const old=localStorage.getItem(key);const best=old===null?diff:Math.min(Number(old),diff);localStorage.setItem(key,String(best));msg.textContent+=' | أفضل فرق: '+best.toFixed(2)+' ثانية'}tap.textContent=mode===2?'كشف':'ابدأ';if(mode===2){tap.onclick=()=>{out.textContent=elapsed.toFixed(2);tap.disabled=true;space=null};space=()=>tap.click()}}}}tap.onclick=act;space=()=>tap.click()}
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&space&&!e.repeat&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();space()}})
-const bank=[['أ','حيوان مفترس يسمى ملك الغابة','أسد'],['ب','فاكهة حمضية برتقالية اللون','برتقال'],['ت','فاكهة حمراء أو خضراء','تفاح'],['ث','حيوان مشهور بالمكر','ثعلب'],['ج','سفينة الصحراء','جمل'],['ح','حيوان يستخدم للركوب وله حوافر','حصان'],['خ','نبات أخضر يستخدم في السلطة','خس'],['د','طائر يربى للحصول على البيض','دجاج'],['ذ','معدن أصفر ثمين','ذهب'],['ر','فاكهة تحتوي حبوباً حمراء','رمان'],['ز','حيوان طويل الرقبة','زرافة'],['س','حيوان بحري له زعانف','سمك'],['ش','نجم يضيء الأرض','شمس'],['ص','طائر جارح مشهور بالصيد','صقر'],['ض','حيوان برمائي يقفز','ضفدع'],['ط','فاكهة أو خضار حمراء للسلطة','طماطم'],['ظ','حيوان رشيق من فصيلة الغزلان','ظبي'],['ع','فاكهة تنمو في عناقيد','عنب'],['غ','حيوان صحراوي رشيق','غزال'],['ف','حيوان ضخم له خرطوم','فيل'],['ق','تابع طبيعي للأرض','قمر'],['ك','حيوان أليف ينبح','كلب'],['ل','فاكهة حمضية صفراء','ليمون'],['م','فاكهة صفراء طويلة','موز'],['ن','حشرة تصنع العسل','نحلة'],['ه','طائر له عرف مميز','هدهد'],['و','زهرة ذات رائحة جميلة','وردة'],['ي','حجر كريم أحمر','ياقوت']].filter(x=>x[2].startsWith(x[0]));
-const trivia=[['ما عاصمة السعودية؟','الرياض'],['كم عدد أيام الأسبوع؟','سبعة'],['ما أكبر محيط؟','الهادئ'],['ما الكوكب الأحمر؟','المريخ'],['كم ضلعاً للمثلث؟','ثلاثة'],['ما لغة البرازيل الرسمية؟','البرتغالية'],['ما عاصمة مصر؟','القاهرة'],['ما الغاز الذي نتنفسه للبقاء؟','الأكسجين'],['كم دقيقة في الساعة؟','60'],['ما عاصمة اليابان؟','طوكيو'],['ما أسرع حيوان بري؟','الفهد'],['ما اسم صغير الأسد؟','شبل'],['ما عاصمة عمان؟','مسقط'],['كم شهراً في السنة؟','12'],['ما أكبر كوكب؟','المشتري'],['ما عاصمة فرنسا؟','باريس'],['كم لاعباً في فريق كرة القدم داخل الملعب؟','11'],['ما العضو الذي يضخ الدم؟','القلب'],['ما عاصمة الكويت؟','الكويت'],['كم ضلعاً للمربع؟','4']];
-function used(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}
-function quiz(k,items){let history=used(k),pool=items.filter((_,i)=>!history.includes(i));panel(k==='letters'?'حـروف لعبة الحروف':'🧩 أسئلة لمّة أحمد','<p>المتبقي دون تكرار: '+pool.length+'</p><input id="count" type="number" min="1" max="'+pool.length+'" value="'+Math.min(5,pool.length)+'"><button id="go" '+(!pool.length?'disabled':'')+'>ابدأ الجولة</button><button id="reset">إعادة بنك الأسئلة</button>');document.querySelector('#reset').onclick=()=>{if(confirm('هل تريد السماح بتكرار الأسئلة السابقة؟')){localStorage.removeItem(k);quiz(k,items)}};document.querySelector('#go').onclick=()=>{let count=Math.min(pool.length,Math.max(1,Math.floor(Number(document.querySelector('#count').value)||1))),ids=items.map((_,i)=>i).filter(i=>!history.includes(i));for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}let n=0;function next(){if(n>=count){panel('انتهت الجولة','<button onclick="home()">الرئيسية</button>');return}let i=ids[n++],q=items[i];history.push(i);localStorage.setItem(k,JSON.stringify(history));panel('السؤال '+n+' من '+count,'<h2>'+q[0]+'</h2><button id="reveal">كشف الإجابة</button><p id="answer"></p><button id="next">التالي</button>');document.querySelector('#reveal').onclick=()=>document.querySelector('#answer').textContent=q[1];document.querySelector('#next').onclick=next}next()}}
-function letters(){panel('حـروف لعبة الحروف','<button onclick="lettersSolo()">تجربة على جهاز واحد</button><button onclick="location.href=\'letters-online.html\'">غرفة جماعية عبر الإنترنت</button>')}function lettersSolo(){quiz('letters',bank.map(x=>['حرف '+x[0]+' — '+x[1],x[2]]))}
-function party(){panel('🧩 لمّة أحمد','<button onclick="quiz(\'trivia\',trivia)">أسئلة ثقافية</button><button onclick="guess()">تخمين الكلمة</button>')}
-function guess(){const words=['🍌 موز','🍊 برتقال','🐘 فيل','🚗 سيارة','🌙 قمر','🍇 عنب'];let ids=used('guess'),available=words.map((_,i)=>i).filter(i=>!ids.includes(i));if(!available.length){panel('نفدت الكلمات','<button id="again">إعادة البنك</button>');document.querySelector('#again').onclick=()=>{localStorage.removeItem('guess');guess()};return}let i=available[Math.floor(Math.random()*available.length)];panel('تخمين الكلمة','<p>مرّر الجهاز إلى صديقك ليشاهد الكلمة دون أن تراها أنت.</p><button id="show">إظهار للصديق</button><h2 id="word"></h2><button id="hide">إخفاء</button><button onclick="guess()">التالي</button><button onclick="party()">رجوع</button>');ids.push(i);localStorage.setItem('guess',JSON.stringify(ids));document.querySelector('#show').onclick=()=>document.querySelector('#word').textContent=words[i];document.querySelector('#hide').onclick=()=>document.querySelector('#word').textContent='؟'}
-function buzz(){panel('🔴 تحدي الأزرار','<p id="status">انتظر الإشارة الخضراء</p><button id="b" class="big" style="background:#d33;color:white">انتظر</button><button onclick="buzz()">إعادة</button>');let ready=false,done=false,start=0,t=token,b=document.querySelector('#b'),s=document.querySelector('#status');setTimeout(()=>{if(t!==token||done)return;ready=true;start=performance.now();b.style.background='#29965a';b.textContent='اضغط الآن'},1500+Math.random()*3500);b.onclick=()=>{if(done)return;done=true;s.textContent=ready?'زمن الاستجابة: '+Math.round(performance.now()-start)+' مللي ثانية':'ضغط مبكر! أعد المحاولة';b.disabled=true};space=()=>b.click()}
-home();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="theme-color" content="#161033">
+        <title>Play with Ahmed — العب مع أحمد</title>
+        <meta name="description" content="جمّع أصحابك واختار التحدي: تحدي الوقت، تحدي الأزرار، منصة لَمّة أحمد، وحروف مع أحمد. ألعاب جماعية للجوال والكمبيوتر.">
+        <style>
+            @font-face {
+                font-family: Arabic;
+                src: local('Lalezar');
+                font-display: swap
+            }
+
+            * {
+                box-sizing: border-box
+            }
+
+            body {
+                margin: 0;
+                background: #161033;
+                color: #fff;
+                font-family: Arabic,system-ui,sans-serif;
+                min-height: 100svh;
+                background-image: radial-gradient(ellipse at 80% 15%,#383384 0,transparent 50%),radial-gradient(ellipse at 10% 95%,#5e1d61 0,transparent 50%)
+            }
+
+            .wrap {
+                max-width: 1260px;
+                margin: auto;
+                padding: 28px 40px
+            }
+
+            header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px
+            }
+
+            .brand {
+                font: 900 20px system-ui;
+                letter-spacing: -.6px
+            }
+
+            .brand span {
+                color: #ffd755
+            }
+
+            .tag {
+                font-size: 14px;
+                color: #c5badf;
+                border: 1px solid #ffffff25;
+                padding: 7px 16px;
+                border-radius: 40px
+            }
+
+            main {
+                display: grid;
+                grid-template-columns: 1fr 1.05fr;
+                gap: 35px;
+                align-items: center;
+                min-height: calc(100svh - 130px)
+            }
+
+            .intro {
+                padding: 25px 0
+            }
+
+            .eyebrow {
+                display: inline-block;
+                font-size: 14px;
+                color: #ffd755;
+                margin-bottom: 14px
+            }
+
+            h1 {
+                font-size: clamp(36px,4.5vw,62px);
+                line-height: 1.5;
+                margin: 0;
+                font-weight: 900;
+                letter-spacing: -1px
+            }
+
+            h1 span {
+                color: #ffd755
+            }
+
+            p {
+                color: #c9bfdc;
+                font-size: 18px;
+                line-height: 1.9;
+                margin: 14px 0 26px
+            }
+
+            .choices {
+                display: grid;
+                gap: 16px
+            }
+
+            .game {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                padding: 20px 23px;
+                border-radius: 23px;
+                text-decoration: none;
+                color: #fff;
+                border: 1px solid #ffffff28;
+                position: relative;
+                background: linear-gradient(120deg,#ffffff14,#ffffff07);
+                box-shadow: 0 9px 24px #0002;
+                transition: transform .16s,border-color .16s;
+                min-height: 112px;
+                touch-action: manipulation
+            }
+
+            .game:hover {
+                transform: translateY(-3px);
+                border-color: var(--accent)
+            }
+
+            .game:focus-visible {
+                outline: 3px solid #fff;
+                outline-offset: 5px
+            }
+
+            .game:active {
+                transform: scale(.985)
+            }
+
+            .icon {
+                display: grid;
+                place-items: center;
+                flex-shrink: 0;
+                width: 66px;
+                height: 66px;
+                border-radius: 20px;
+                font-size: 34px;
+                background: var(--accent);
+                box-shadow: inset 0 2px 2px #fff7,0 4px 0 #0003
+            }
+
+            .time {
+                --accent: #ffa836
+            }
+
+            .buzz {
+                --accent: #aa75ff
+            }
+
+            .game h2 {
+                margin: 0 0 4px;
+                font-size: 24px
+            }
+
+            .game small {
+                font-size: 14px;
+                line-height: 1.8;
+                color: #ccc0e2;
+                display: block
+            }
+
+            .play {
+                margin-right: auto;
+                border-radius: 30px;
+                background: #ffffff12;
+                padding: 8px 13px;
+                font-size: 14px;
+                white-space: nowrap
+            }
+
+            .art {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 0
+            }
+
+            .art:before {
+                content: '';
+                position: absolute;
+                width: 85%;
+                aspect-ratio: 1;
+                background: radial-gradient(circle,#ae75ef55,transparent 70%);
+                border: 1px solid #ffffff15;
+                border-radius: 50%;
+                z-index: -1
+            }
+
+            .art img {
+                display: block;
+                width: 100%;
+                max-height: 690px;
+                object-fit: contain;
+                filter: drop-shadow(0 20px 28px #0004)
+            }
+
+            footer {
+                text-align: center;
+                color: #a89bbc;
+                font-size: 13px;
+                padding: 12px
+            }
+
+            .devices {
+                display: flex;
+                gap: 16px;
+                margin-top: 23px;
+                color: #a99abc;
+                font-size: 13px
+            }
+
+            @media(max-width: 760px) {
+                .wrap {
+                    padding:20px
+                }
+
+                .tag {
+                    font-size: 12px;
+                    padding: 5px 10px
+                }
+
+                .brand {
+                    font-size: 17px
+                }
+
+                main {
+                    grid-template-columns: 1fr;
+                    gap: 0;
+                    min-height: 0
+                }
+
+                .art {
+                    grid-row: 1;
+                    margin: 20px auto 0;
+                    width: min(100%,340px)
+                }
+
+                .art img {
+                    max-height: 330px
+                }
+
+                .intro {
+                    padding: 0;
+                    margin-top: -5px
+                }
+
+                h1 {
+                    text-align: center;
+                    font-size: 36px
+                }
+
+                .eyebrow {
+                    display: block;
+                    text-align: center;
+                    margin: 8px 0
+                }
+
+                p {
+                    text-align: center;
+                    font-size: 16px;
+                    margin: 8px 0 20px
+                }
+
+                .game {
+                    padding: 16px;
+                    min-height: 100px;
+                    gap: 13px
+                }
+
+                .game h2 {
+                    font-size: 21px
+                }
+
+                .game small {
+                    font-size: 13px
+                }
+
+                .icon {
+                    width: 54px;
+                    height: 54px;
+                    font-size: 29px;
+                    border-radius: 17px
+                }
+
+                .play {
+                    font-size: 12px;
+                    padding: 7px 10px
+                }
+
+                .devices {
+                    justify-content: center
+                }
+
+                footer {
+                    margin-top: 15px
+                }
+            }
+
+            @media(prefers-reduced-motion:reduce) {
+                .game {
+                    transition: none
+                }
+            }
+
+            .party {
+                --accent: #57c7bd
+            }
+
+            .letters {
+                --accent: #a8da58
+            }
+
+            .choices {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 14px
+            }
+
+            .game {
+                display: grid;
+                grid-template-columns: 48px minmax(0,1fr);
+                gap: 12px;
+                padding: 20px 16px;
+                min-height: 170px;
+                align-content: center
+            }
+
+            .icon {
+                width: 48px;
+                height: 48px;
+                font-size: 28px;
+                border-radius: 15px;
+                color: #241437
+            }
+
+            .game h2 {
+                font-size: 21px
+            }
+
+            .game small {
+                font-size: 14px
+            }
+
+            .play {
+                grid-column: 2;
+                justify-self: start;
+                margin: 0;
+                font-size: 14px;
+                background: transparent;
+                padding: 0;
+                color: var(--accent);
+                font-weight: 800
+            }
+
+            main {
+                grid-template-columns: 1.35fr 1fr;
+                gap: 30px
+            }
+
+            h1 {
+                font-size: clamp(35px,4vw,54px)
+            }
+
+            .art img {
+                max-height: 630px
+            }
+
+            .devices {
+                font-size: 14px
+            }
+
+            footer {
+                font-size: 14px
+            }
+
+            @media(max-width: 980px) and (min-width:761px) {
+                .wrap {
+                    padding:25px
+                }
+
+                .game {
+                    grid-template-columns: 1fr
+                }
+
+                .play {
+                    grid-column: 1
+                }
+
+                .game h2 {
+                    font-size: 19px
+                }
+            }
+
+            @media(max-width: 760px) {
+                main {
+                    grid-template-columns:1fr
+                }
+
+                .art {
+                    width: min(100%,290px)
+                }
+
+                .art img {
+                    max-height: 270px
+                }
+
+                .choices {
+                    grid-template-columns: 1fr
+                }
+
+                .game {
+                    display: grid;
+                    grid-template-columns: 54px minmax(0,1fr);
+                    min-height: 116px;
+                    padding: 17px;
+                    gap: 8px 14px
+                }
+
+                .icon {
+                    grid-row: 1/span 2;
+                    width: 54px;
+                    height: 54px
+                }
+
+                .game h2 {
+                    font-size: 22px
+                }
+
+                .play {
+                    grid-column: 2
+                }
+
+                .game small {
+                    font-size: 14px
+                }
+
+                .tag {
+                    font-size: 14px
+                }
+            }
+
+            .game.letters {
+                --accent: #ffe94d;
+                background: linear-gradient(135deg,#7844a5,#5d3186);
+                border-color: #aa7bcd;
+                overflow: hidden;
+                grid-template-columns: 74px minmax(0,1fr);
+                box-shadow: 0 8px 24px #240d4833
+            }
+
+            .letters h2 {
+                color: white;
+                font-weight: 900
+            }
+
+            .letters small {
+                color: #efdefb
+            }
+
+            .letters .play {
+                background: #ffec76;
+                color: #542579;
+                padding: 7px 16px;
+                border-radius: 10px;
+                box-shadow: 0 3px 0 #cba629;
+                justify-self: start
+            }
+
+            .letter-art {
+                display: grid;
+                grid-template-columns: repeat(2,34px);
+                gap: 3px;
+                grid-row: 1/span 2;
+                transform: rotate(-9deg);
+                direction: rtl
+            }
+
+            .letter-art i {
+                display: grid;
+                place-items: center;
+                width: 34px;
+                height: 39px;
+                clip-path: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+                background: #fff;
+                color: #69369a;
+                font-size: 24px;
+                font-style: normal;
+                font-weight: 900;
+                line-height: 1
+            }
+
+            .letter-art i:nth-child(2) {
+                background: #39b70c
+            }
+
+            .letter-art i:nth-child(3) {
+                background: #ff7f30
+            }
+
+            .game.letters:hover {
+                border-color: #ffe94d;
+                background: linear-gradient(135deg,#8751b5,#693991)
+            }
+
+            @media(max-width: 760px) {
+                .game.letters {
+                    grid-template-columns:74px minmax(0,1fr);
+                    padding: 18px 17px
+                }
+
+                .letters .play {
+                    font-size: 14px
+                }
+
+                .letters h2 {
+                    font-size: 22px
+                }
+            }
+
+            .game.time,.game.party,.game.buzz {
+                grid-template-columns: 74px minmax(0,1fr);
+                min-height: 170px
+            }
+
+            .game.time {
+                --accent: #f36b13;
+                background: linear-gradient(135deg,#ffe7c4,#ffc48c);
+                border-color: #ffa553;
+                color: #56230c
+            }
+
+            .time h2 {
+                color: #582309
+            }
+
+            .time small {
+                color: #7d3c19
+            }
+
+            .time .play {
+                color: #fff;
+                background: linear-gradient(#ff962b,#ed5906);
+                box-shadow: 0 3px 0 #b7440b
+            }
+
+            .game.party {
+                --accent: #c1f66c;
+                background: linear-gradient(135deg,#252a43,#101322);
+                border-color: #65528a
+            }
+
+            .party h2 {
+                color: #f5f5ff
+            }
+
+            .party small {
+                color: #c2c7df
+            }
+
+            .party .play {
+                color: #14201b;
+                background: #c1f66c;
+                box-shadow: 0 3px 0 #6b8d3f
+            }
+
+            .game.buzz {
+                --accent: #8d65ef;
+                background: linear-gradient(135deg,#fff,#eee8ff);
+                border-color: #c8b7ed;
+                color: #38245b
+            }
+
+            .buzz h2 {
+                color: #38245b
+            }
+
+            .buzz small {
+                color: #655282
+            }
+
+            .buzz .play {
+                color: #fff;
+                background: linear-gradient(#aa82ff,#8050dc);
+                box-shadow: 0 3px 0 #6233b3
+            }
+
+            .time .play,.party .play,.buzz .play {
+                padding: 7px 16px;
+                border-radius: 10px;
+                justify-self: start
+            }
+
+            .clock-art,.party-art,.buzz-art {
+                grid-row: 1/span 2;
+                width: 71px;
+                flex-shrink: 0
+            }
+
+            .clock-art {
+                display: grid;
+                place-items: center;
+                transform: rotate(-10deg)
+            }
+
+            .clock-art b {
+                display: grid;
+                place-items: center;
+                width: 66px;
+                height: 66px;
+                border-radius: 50%;
+                border: 3px solid #f27815;
+                background: #fff4d3;
+                font-size: 45px;
+                box-shadow: 0 5px 0 #d56b16;
+                color: #b84c09;
+                line-height: 1
+            }
+
+            .party-art,.buzz-art {
+                display: grid;
+                grid-template-columns: repeat(2,32px);
+                gap: 6px;
+                transform: rotate(-8deg)
+            }
+
+            .party-art i {
+                display: grid;
+                place-items: center;
+                width: 32px;
+                height: 32px;
+                border-radius: 9px;
+                font-size: 24px;
+                font-style: normal;
+                font-weight: 900;
+                background: #c1f66c;
+                color: #192526
+            }
+
+            .party-art i:nth-child(2),.party-art i:nth-child(3) {
+                background: #9a76ec;
+                color: white
+            }
+
+            .buzz-art i {
+                width: 31px;
+                height: 31px;
+                border-radius: 50%;
+                background: radial-gradient(circle at 30% 20%,#b4ff8b,#48c72c);
+                border: 2px solid white;
+                box-shadow: 0 3px 0 #35a221,0 0 0 1px #9ab58d
+            }
+
+            .buzz-art i:nth-child(2) {
+                background: radial-gradient(circle at 30% 20%,#ffc1ce,#f34772);
+                box-shadow: 0 3px 0 #bd2458
+            }
+
+            .buzz-art i:nth-child(3) {
+                background: radial-gradient(circle at 30% 20%,#b6d9ff,#3989ff);
+                box-shadow: 0 3px 0 #235dbb
+            }
+
+            .buzz-art i:nth-child(4) {
+                background: radial-gradient(circle at 30% 20%,#fff3a5,#f4bf34);
+                box-shadow: 0 3px 0 #b58b19
+            }
+
+            .game.time:hover {
+                background: linear-gradient(135deg,#fff0d9,#ffcd9d);
+                border-color: #ee791d
+            }
+
+            .game.party:hover {
+                background: linear-gradient(135deg,#303650,#191d31);
+                border-color: #c1f66c
+            }
+
+            .game.buzz:hover {
+                background: linear-gradient(135deg,#fff,#e5d9ff);
+                border-color: #9465eb
+            }
+
+            @media(max-width: 760px) {
+                .game.time,.game.party,.game.buzz {
+                    min-height:116px;
+                    grid-template-columns: 74px minmax(0,1fr)
+                }
+            }
+        </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap"><style>body{font-family:Arabic,Lalezar,system-ui,sans-serif}</style></head>
+    <body>
+        <div class="wrap">
+            <header>
+                <div class="brand" dir="ltr">
+                    PLAY WITH <span>AHMED</span>
+                </div>
+                <span class="tag">الوناسة تبدأ هنا</span>
+            </header>
+            <main>
+                <section class="intro">
+                    <span class="eyebrow">جمّع أصحابك… والباقي عليكم!</span>
+                    <h1>
+                        اختار لعبتك.<br>
+                        <span>وخلّ التحدّي يبدأ!</span>
+                    </h1>
+                    <p>أربع تجارب، ورابط واحد للّمة. اختر التحدّي وابدأ اللعب مع أصحابك.</p>
+                    <div class="choices">
+                        <a class="game time" href="./original-time.html" aria-label="افتح لعبة تحدي الوقت">
+                            <span class="clock-art" aria-hidden="true">
+                                <i></i>
+                                <b>⏱</b>
+                            </span>
+                            <div>
+                                <h2>تحدّي الوقت</h2>
+                                <small>الأزرار والمؤقّت • مراحل التوقيت</small>
+                            </div>
+                            <span class="play">العب الآن</span>
+                        </a>
+                        <a class="game letters" href="./original-letters.html" aria-label="افتح حروف مع أحمد">
+                            <span class="letter-art" aria-hidden="true">
+                                <i>ح</i>
+                                <i>ر</i>
+                                <i>و</i>
+                                <i>ف</i>
+                            </span>
+                            <div>
+                                <h2>حروف مع أحمد</h2>
+                                <small>وصل الحروف • جولات وبطولات</small>
+                            </div>
+                            <span class="play">العب الآن</span>
+                        </a>
+                        <a class="game party" href="./original-party.html" aria-label="افتح منصة لمة أحمد">
+                            <span class="party-art" aria-hidden="true">
+                                <i>؟</i>
+                                <i>✦</i>
+                                <i>✎</i>
+                                <i>♫</i>
+                            </span>
+                            <div>
+                                <h2>منصة لَمّة أحمد</h2>
+                                <small>أسئلة وتحديات • ألعاب للجمعات</small>
+                            </div>
+                            <span class="play">استكشف المنصة</span>
+                        </a>
+                        <a class="game buzz" href="./original-buzzers.html" aria-label="افتح لعبة تحدي الأزرار">
+                            <span class="buzz-art" aria-hidden="true">
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                            </span>
+                            <div>
+                                <h2>تحدّي الأزرار</h2>
+                                <small>أسرع ضغطة • أفراد وفرق</small>
+                            </div>
+                            <span class="play">العب الآن</span>
+                        </a>
+                    </div>
+                    <div class="devices">
+                        <span>جوال وكمبيوتر</span>
+                        <span>بدون تحميل</span>
+                    </div>
+                </section>
+                <div class="art">
+                    <img src="https://play-with-ahmed.lushbull32.chatgpt.site/ahmed.png" alt="أحمد بقبعة برشلونة يضغط زر التحدي، وبجواره مؤقّت ورمز الأسئلة" width="1240" height="1280" fetchpriority="high">
+                </div>
+            </main>
+            <footer>Play with Ahmed · العب مع أحمد</footer><p style="text-align:center;color:#d8cbea;font-size:14px">نسخة قيد التطوير — الغرف الجماعية لم تُربط بعد</p>
+        </div>
+    </body>
+</html>
