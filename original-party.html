@@ -50,7 +50,7 @@ platform:'<path d="M7 6h10c4 0 6 11 4 13s-5-3-6-3H9c-1 0-4 5-6 3S3 6 7 6Z"/><pat
 };
 function gameIcon(id){return `<svg class="gameSymbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${gameIconPaths[id]||gameIconPaths.platform}</svg>`;}
 
-import {catalog as games} from './engines/party.js';
+import {catalog as games} from './engines/party.js';const pending=[];
 const colors=['#b49af7','#66d5cc','#f3b66a','#ed93b9'];
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let session;try{session=JSON.parse(sessionStorage.getItem('lammaSession')||'null')}catch{};
@@ -196,4 +196,4 @@ document.addEventListener('click',e=>{
  if(el.dataset.start){e.stopImmediatePropagation();startDemo(el.dataset.start);return;}
  if(el.dataset.action==='judge'){e.stopImmediatePropagation();show(`<h2>تقييم الأداء التجريبي</h2><p>اختيار النتيجة فقط؛ لا تُضاف نقاط.</p>${state.teams.map(t=>`<button data-award="${t.id}">${esc(t.name)}</button>`).join('')}<button data-award="none">إنهاء بلا فائز</button>`);}
 },true);
-</script><div style="position:fixed;bottom:12px;left:12px;z-index:9999;display:flex;gap:5px"><button id="pwa-full" type="button" style="padding:7px;border-radius:10px;background:#fff;color:#593681;border:1px solid #ccc">ملء الشاشة</button><button id="pwa-feedback" type="button" style="padding:7px;border-radius:10px;background:#fff;color:#593681;border:1px solid #ccc">الصوت: إيقاف</button></div><script>(()=>{let enabled=false,ctx;const b=document.getElementById('pwa-feedback');b.onclick=()=>{enabled=!enabled;b.textContent='الصوت: '+(enabled?'تشغيل':'إيقاف');if(enabled){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch{}}};document.addEventListener('click',e=>{if(!enabled||!e.target.closest('button')||e.target===b)return;try{navigator.vibrate?.(20);const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=520;g.gain.value=.04;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.07)}catch{}});const f=document.getElementById('pwa-full');if(!document.documentElement.requestFullscreen)f.hidden=true;f.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}})()</script><script src="./enhancements.js" defer></script></body></html>
+</script><script src="./enhancements.js" defer></script></body></html>

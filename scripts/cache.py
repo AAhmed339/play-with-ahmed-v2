@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,hashlib
-files=['index.html','original-home.html','original-time.html','original-letters.html','original-party.html','original-buzzers.html','solo.html','solo.css','solo.js','enhancements.js','demo-engine.js','multiplayer.js','manifest.json']+[str(p) for d in ['engines','assets','guess-images'] for p in Path(d).glob('*') if p.is_file()]
+files=['index.html','original-home.html','original-time.html','original-letters.html','original-party.html','original-buzzers.html','solo.html','solo.css','solo.js','enhancements.js','demo-engine.js','multiplayer.js','manifest.json']+[str(p) for d in ['engines','assets','guess-images','art'] for p in Path(d).glob('*') if p.is_file()]
 h=hashlib.sha256(b''.join(Path(p).read_bytes() for p in files)).hexdigest()[:12]
 s="const CACHE='ahmed-v2-"+h+"';const FILES="+json.dumps(['./'+p for p in files])+";\n"
 s+='''self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));

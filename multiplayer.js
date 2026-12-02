@@ -15,7 +15,7 @@ async function watch(code){
  return w;
 }
 async function runLeader(code,kind){
- if(leaders.has(code))return;const f=await connect();const control={busy:false,queue:{},tick:null,lastPublish:0,lastHeartbeat:0};leaders.set(code,control);
+ if(leaders.has(code))return;const f=await connect();const control={busy:false,queue:{},tick:null,lastPublish:0,lastHeartbeat:0,committed:new Set()};leaders.set(code,control);
  const base=`${ROOT}/${code}`;
  async function process(){
   if(control.busy)return;control.busy=true;
@@ -53,7 +53,7 @@ async function runLeader(code,kind){
    const info=await invoke(kind,mem,{action:'info',code});if(info.status===200)patches.info=JSON.stringify(clean(info.data));
    p.records=mem.records;patches.private=clean(p);patches.heartbeat=f.serverTimestamp();
    // One atomic commit: engine state, private views, and command receipts.
-   await f.update(f.ref(f.db,base),patches);control.lastPublish=Date.now();control.lastHeartbeat=Date.now();
+   await f.update(f.ref(f.db,base),patches);control.lastPublish=Date.now();control.lastHeartbeat=Date.now();for(const [,id]of processed)control.committed.add(id);window.dispatchEvent(new CustomEvent('game-committed-'+code));
    for(const [sender,id]of processed)if(control.queue[sender]?.id===id)delete control.queue[sender];
   }catch(e){window.dispatchEvent(new CustomEvent('game-network-error',{detail:e.message}));}finally{control.busy=false;}
  }
@@ -88,7 +88,7 @@ async function perform(kind,body){
  const id=crypto.randomUUID();const requestRef=f.ref(f.db,`${ROOT}/${code}/requests/${uid}`);
  return await new Promise((resolve,reject)=>{
   let off=()=>{},timer=setTimeout(()=>{off();reject(Error('لم يصل رد القائد بعد. تأكد أن شاشة القائد مفتوحة ومتصل بالإنترنت ثم أعد المحاولة.'))},18000);
-  off=f.onValue(f.ref(f.db,`${ROOT}/${code}/receipts/${uid}`),s=>{const val=decode(s.val());if(val?.id===id){clearTimeout(timer);off();resolve(val)}},e=>{clearTimeout(timer);off();reject(e)});
+  off=f.onValue(f.ref(f.db,`${ROOT}/${code}/receipts/${uid}`),s=>{const val=decode(s.val());if(val?.id===id){const finish=()=>{if(meta.host===uid&&!leaders.get(code)?.committed.has(id))return;clearTimeout(timer);off();window.removeEventListener('game-committed-'+code,finish);resolve(val)};if(meta.host===uid&&!leaders.get(code)?.committed.has(id))window.addEventListener('game-committed-'+code,finish);else finish()}},e=>{clearTimeout(timer);off();reject(e)});
   f.set(requestRef,{id,body:JSON.stringify(body),at:f.serverTimestamp()}).catch(e=>{clearTimeout(timer);off();reject(e)});
  });
 }
