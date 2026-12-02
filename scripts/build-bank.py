@@ -10,12 +10,15 @@ def add(q,a,category='معلومات عامة',difficulty='easy',aliases=None,le
  out.append(item)
 old=json.loads(Path('assets/original-bank.json').read_text())
 for cat,items in old.items():
- for x in items:
+ for index,x in enumerate(items):
   if isinstance(x,dict) and x.get('q') and isinstance(x.get('a'),(str,int,float)):
-   add(x['q'],x['a'],cat,x.get('difficulty','medium'),x.get('aliases',[]),source='البنك الأصلي — يحتاج مراجعة تحريرية مستقلة')
+   level='easy' if cat in ['link','estimate','proverb','islamic','who','truefalse','family'] and index<12 else x.get('difficulty','medium')
+   if isinstance(x['a'],bool):
+    add('صح أم خطأ: '+x['q'],'صح' if x['a'] else 'خطأ',cat,level,['صحيح','صواب','true'] if x['a'] else ['خاطئ','غلط','false'])
+   else:add(x['q'],x['a'],cat,level,x.get('aliases',[]),source='البنك الأصلي — يحتاج مراجعة تحريرية مستقلة')
 for x in json.loads(Path('scripts/data/huroof-bank.json').read_text()):add(x['q'],x['a'],'حروف','medium',x.get('aliases',[]),x['letter'])
 # Two approachable clues for each of the 28 letters. Definite article is ignored.
-rows='''ا|حيوان ذو خرطوم طويل؟|أفيال|فاكهة صفراء أو خضراء تبدأ بحرف الألف وتشتهر بحموضتها؟|أترج
+rows='''ا|حيوان صغير طويل الأذنين يقفز؟|أرنب|عضو نسمع به الأصوات؟|أذن
 ب|فاكهة حمضية لونها برتقالي؟|برتقال|طائر مائي ذو منقار عريض؟|بط
 ت|فاكهة تؤكل حمراء أو خضراء ويصنع منها عصير؟|تفاح|زاحف كبير يعيش قرب الأنهار وله فك قوي؟|تمساح
 ث|حيوان ماكر ذو ذيل كثيف؟|ثعلب|ماء متجمد أبيض ينزل في الشتاء؟|ثلج

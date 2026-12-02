@@ -4,7 +4,7 @@
     "q": "مطر، ثلج، بخار، جليد",
     "a": "الماء",
     "category": "link",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -13,7 +13,7 @@
     "q": "إيقاع، أوتار، لحن، عازف",
     "a": "الموسيقى",
     "category": "link",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -22,7 +22,7 @@
     "q": "شراع، مرساة، قبطان، ميناء",
     "a": "السفينة",
     "category": "link",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -31,7 +31,7 @@
     "q": "جذور، جذع، أغصان، أوراق",
     "a": "الشجرة",
     "category": "link",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -40,7 +40,7 @@
     "q": "صفحات، غلاف، مؤلف، فهرس",
     "a": "الكتاب",
     "category": "link",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -49,7 +49,7 @@
     "q": "عدسة، صورة، فلاش، مصور",
     "a": "الكاميرا",
     "category": "link",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -58,7 +58,7 @@
     "q": "مدرج، جناح، طيار، إقلاع",
     "a": "الطائرة",
     "category": "link",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -67,7 +67,7 @@
     "q": "دقيق، عجن، فرن، رغيف",
     "a": "الخبز",
     "category": "link",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -76,7 +76,7 @@
     "q": "خريطة، حقيبة، جواز، رحلة",
     "a": "السفر",
     "category": "link",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -85,7 +85,7 @@
     "q": "نجوم، كواكب، مجرات، مذنبات",
     "a": "الفضاء",
     "category": "link",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -94,7 +94,7 @@
     "q": "مرمى، ركلة، تسلل، حارس",
     "a": "كرة القدم",
     "category": "link",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -103,7 +103,7 @@
     "q": "طباشير، سبورة، درس، معلم",
     "a": "المدرسة",
     "category": "link",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -438,7 +438,7 @@
     "q": "كم دقيقة في ثلاث ساعات؟",
     "a": "180",
     "category": "estimate",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -447,7 +447,7 @@
     "q": "كم ضلعًا في الشكل السداسي؟",
     "a": "6",
     "category": "estimate",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -456,7 +456,7 @@
     "q": "كم شهرًا في خمس سنوات؟",
     "a": "60",
     "category": "estimate",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -465,7 +465,7 @@
     "q": "كم وجهًا للمكعب؟",
     "a": "6",
     "category": "estimate",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -474,7 +474,7 @@
     "q": "كم درجة في الزاوية القائمة؟",
     "a": "90",
     "category": "estimate",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -483,7 +483,7 @@
     "q": "كم مربعًا في لوحة شطرنج قياسية؟",
     "a": "64",
     "category": "estimate",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -492,7 +492,7 @@
     "q": "كم يومًا في السنة الميلادية الكبيسة؟",
     "a": "366",
     "category": "estimate",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -501,7 +501,7 @@
     "q": "كم سنتيمترًا في مترين ونصف؟",
     "a": "250",
     "category": "estimate",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -510,7 +510,7 @@
     "q": "كم ثانية في ربع ساعة؟",
     "a": "900",
     "category": "estimate",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -519,7 +519,7 @@
     "q": "كم عدد الأعداد الأولية الأصغر من عشرة؟",
     "a": "4",
     "category": "estimate",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -528,7 +528,7 @@
     "q": "كم مجموع زوايا المثلث بالدرجات في الهندسة المستوية؟",
     "a": "180",
     "category": "estimate",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -537,7 +537,7 @@
     "q": "كم حرفًا في الأبجدية الإنجليزية؟",
     "a": "26",
     "category": "estimate",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -888,7 +888,7 @@
     "q": "من جدّ ...",
     "a": "وجد",
     "category": "proverb",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -897,7 +897,7 @@
     "q": "الصبر مفتاح ...",
     "a": "الفرج",
     "category": "proverb",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -906,7 +906,7 @@
     "q": "الوقت كـ ...",
     "a": "السيف",
     "category": "proverb",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -915,7 +915,7 @@
     "q": "الجار قبل ...",
     "a": "الدار",
     "category": "proverb",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -924,7 +924,7 @@
     "q": "رب أخ لك لم تلده ...",
     "a": "أمك",
     "category": "proverb",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -933,7 +933,7 @@
     "q": "خير الكلام ما قلّ و ...",
     "a": "دلّ",
     "category": "proverb",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -942,7 +942,7 @@
     "q": "في التأني السلامة وفي العجلة ...",
     "a": "الندامة",
     "category": "proverb",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -951,7 +951,7 @@
     "q": "الوقاية خير من ...",
     "a": "العلاج",
     "category": "proverb",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -960,7 +960,7 @@
     "q": "من زرع ...",
     "a": "حصد",
     "category": "proverb",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -969,7 +969,7 @@
     "q": "اليد الواحدة لا ...",
     "a": "تصفق",
     "category": "proverb",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -978,7 +978,7 @@
     "q": "على قدر أهل العزم تأتي ...",
     "a": "العزائم",
     "category": "proverb",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -987,7 +987,7 @@
     "q": "ما كل ما يتمنى المرء ...",
     "a": "يدركه",
     "category": "proverb",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -1251,7 +1251,7 @@
     "q": "ما اسم أول سورة في ترتيب المصحف؟",
     "a": "الفاتحة",
     "category": "islamic",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -1260,7 +1260,7 @@
     "q": "ما اسم آخر سورة في ترتيب المصحف؟",
     "a": "الناس",
     "category": "islamic",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -1269,7 +1269,7 @@
     "q": "ما قبلة المسلمين في الصلاة؟",
     "a": "الكعبة",
     "category": "islamic",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -1278,7 +1278,7 @@
     "q": "ما الشهر الذي يصومه المسلمون؟",
     "a": "رمضان",
     "category": "islamic",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -1287,7 +1287,7 @@
     "q": "ما اسم الغار الذي نزل فيه الوحي أول مرة على النبي محمد ﷺ؟",
     "a": "حراء",
     "category": "islamic",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -1296,7 +1296,7 @@
     "q": "ما اسم أم النبي محمد ﷺ؟",
     "a": "آمنة بنت وهب",
     "category": "islamic",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -1305,7 +1305,7 @@
     "q": "ما اسم أبي النبي محمد ﷺ؟",
     "a": "عبد الله بن عبد المطلب",
     "category": "islamic",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -1314,7 +1314,7 @@
     "q": "ما اسم النبي الذي ابتلعه الحوت؟",
     "a": "يونس",
     "category": "islamic",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -1323,7 +1323,7 @@
     "q": "ما اسم النبي الذي بنى السفينة بأمر الله؟",
     "a": "نوح",
     "category": "islamic",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -1332,7 +1332,7 @@
     "q": "من النبي الذي كلّمه الله؟",
     "a": "موسى",
     "category": "islamic",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -1341,7 +1341,7 @@
     "q": "ما اسم الملك الذي نزل بالوحي على النبي محمد ﷺ؟",
     "a": "جبريل",
     "category": "islamic",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -1350,7 +1350,7 @@
     "q": "ما اسم الكتاب الذي أنزل على النبي محمد ﷺ؟",
     "a": "القرآن",
     "category": "islamic",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -2036,7 +2036,7 @@
     "q": "من أنا؟",
     "a": "القمر",
     "category": "who",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "aliases": [],
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
@@ -2264,292 +2264,420 @@
     "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
   },
   {
-    "id": "af3d691264365ab5",
-    "q": "المثلث له أربعة أضلاع.",
-    "a": "False",
+    "id": "30c897d3b8b3ef19",
+    "q": "صح أم خطأ: المثلث له أربعة أضلاع.",
+    "a": "خطأ",
     "category": "truefalse",
-    "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "difficulty": "easy",
+    "aliases": [
+      "خاطئ",
+      "غلط",
+      "false"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "706b295d15f13b89",
-    "q": "المربع له أربع زوايا قائمة.",
-    "a": "True",
+    "id": "0b1e12c03f8b7376",
+    "q": "صح أم خطأ: المربع له أربع زوايا قائمة.",
+    "a": "صح",
     "category": "truefalse",
-    "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "difficulty": "easy",
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "f801511072f56e80",
-    "q": "الشمس نجم.",
-    "a": "True",
+    "id": "bf2354e11d45c287",
+    "q": "صح أم خطأ: الشمس نجم.",
+    "a": "صح",
     "category": "truefalse",
-    "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "difficulty": "easy",
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "bcdb9028aec89b9a",
-    "q": "القمر يصدر ضوءه المرئي ذاتيًا مثل الشمس.",
-    "a": "False",
+    "id": "a47b94945b85c3f9",
+    "q": "صح أم خطأ: القمر يصدر ضوءه المرئي ذاتيًا مثل الشمس.",
+    "a": "خطأ",
     "category": "truefalse",
-    "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "difficulty": "easy",
+    "aliases": [
+      "خاطئ",
+      "غلط",
+      "false"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "53ecbbea0830b7c6",
-    "q": "الحوت من الأسماك.",
-    "a": "False",
+    "id": "0334543209e5b645",
+    "q": "صح أم خطأ: الحوت من الأسماك.",
+    "a": "خطأ",
     "category": "truefalse",
-    "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "difficulty": "easy",
+    "aliases": [
+      "خاطئ",
+      "غلط",
+      "false"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "749d8e3a85f35a27",
-    "q": "العنكبوت له ثماني أرجل.",
-    "a": "True",
+    "id": "bd6ddff2882992f9",
+    "q": "صح أم خطأ: العنكبوت له ثماني أرجل.",
+    "a": "صح",
     "category": "truefalse",
-    "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "difficulty": "easy",
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "e5fcd4e06a5e9ec9",
-    "q": "الساعة الواحدة تساوي 60 دقيقة.",
-    "a": "True",
+    "id": "1b6c1722c6238f67",
+    "q": "صح أم خطأ: الساعة الواحدة تساوي 60 دقيقة.",
+    "a": "صح",
     "category": "truefalse",
-    "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "difficulty": "easy",
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "44b67f47c5430c3a",
-    "q": "اللتر الواحد يساوي 100 ملليلتر.",
-    "a": "False",
+    "id": "4c507e04366c91f2",
+    "q": "صح أم خطأ: اللتر الواحد يساوي 100 ملليلتر.",
+    "a": "خطأ",
     "category": "truefalse",
-    "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "difficulty": "easy",
+    "aliases": [
+      "خاطئ",
+      "غلط",
+      "false"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "10d269c4092de837",
-    "q": "عدد زوجي زائد عدد زوجي يعطي عددًا زوجيًا.",
-    "a": "True",
+    "id": "e5b4b8e02eeffd5f",
+    "q": "صح أم خطأ: عدد زوجي زائد عدد زوجي يعطي عددًا زوجيًا.",
+    "a": "صح",
     "category": "truefalse",
-    "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "difficulty": "easy",
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "1cca2e5e3efb3ecf",
-    "q": "المكعب له ثمانية رؤوس.",
-    "a": "True",
+    "id": "30fecece3473674b",
+    "q": "صح أم خطأ: المكعب له ثمانية رؤوس.",
+    "a": "صح",
     "category": "truefalse",
-    "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "difficulty": "easy",
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "c44953c5ddb588a3",
-    "q": "كل الطيور تستطيع الطيران.",
-    "a": "False",
+    "id": "1e54e9c1d586f6c2",
+    "q": "صح أم خطأ: كل الطيور تستطيع الطيران.",
+    "a": "خطأ",
     "category": "truefalse",
-    "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "difficulty": "easy",
+    "aliases": [
+      "خاطئ",
+      "غلط",
+      "false"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "df665c2fd5a44c2c",
-    "q": "البطريق طائر.",
-    "a": "True",
+    "id": "3ef8e983fc7d1d82",
+    "q": "صح أم خطأ: البطريق طائر.",
+    "a": "صح",
     "category": "truefalse",
-    "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "difficulty": "easy",
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "e84fc339aa89fe92",
-    "q": "الماء النقي يتكون من الهيدروجين والأكسجين.",
-    "a": "True",
+    "id": "34b35ff39fe554c8",
+    "q": "صح أم خطأ: الماء النقي يتكون من الهيدروجين والأكسجين.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "702e1ef9627d0ca1",
-    "q": "الجذور من أجزاء النبات.",
-    "a": "True",
+    "id": "6bc35e6e8eca875c",
+    "q": "صح أم خطأ: الجذور من أجزاء النبات.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "e39e8d6b0e644230",
-    "q": "الزاوية المستقيمة قياسها 90 درجة.",
-    "a": "False",
+    "id": "3a22ad3917b21403",
+    "q": "صح أم خطأ: الزاوية المستقيمة قياسها 90 درجة.",
+    "a": "خطأ",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "خاطئ",
+      "غلط",
+      "false"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "24d85150f417f37c",
-    "q": "فبراير يحتوي دائمًا على 30 يومًا.",
-    "a": "False",
+    "id": "8a42ac9fea41d677",
+    "q": "صح أم خطأ: فبراير يحتوي دائمًا على 30 يومًا.",
+    "a": "خطأ",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "خاطئ",
+      "غلط",
+      "false"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "66afe89d0bfe41fa",
-    "q": "المحيط الهادئ أكبر من البحر الأحمر.",
-    "a": "True",
+    "id": "8c8f96931c6a1847",
+    "q": "صح أم خطأ: المحيط الهادئ أكبر من البحر الأحمر.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "bd5dead383202459",
-    "q": "الإنسان يتنفس بالخياشيم.",
-    "a": "False",
+    "id": "4b606693f783aa63",
+    "q": "صح أم خطأ: الإنسان يتنفس بالخياشيم.",
+    "a": "خطأ",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "خاطئ",
+      "غلط",
+      "false"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "0aed23029d0c5cd1",
-    "q": "الخفاش من الثدييات.",
-    "a": "True",
+    "id": "04eef9d9440306e4",
+    "q": "صح أم خطأ: الخفاش من الثدييات.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "f179cde284f282a5",
-    "q": "الحرف الأول في كلمة «مدرسة» هو الميم.",
-    "a": "True",
+    "id": "d5d1c0726272a4da",
+    "q": "صح أم خطأ: الحرف الأول في كلمة «مدرسة» هو الميم.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "6b3b5f886ab3d78c",
-    "q": "العدد ٢٩ عدد أولي.",
-    "a": "True",
+    "id": "7ec6ed47666ef054",
+    "q": "صح أم خطأ: العدد ٢٩ عدد أولي.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "860fe955e590637a",
-    "q": "مجموع الزوايا الداخلية للشكل الخماسي في المستوى يساوي ٥٤٠ درجة.",
-    "a": "True",
+    "id": "16df062a9ca1b889",
+    "q": "صح أم خطأ: مجموع الزوايا الداخلية للشكل الخماسي في المستوى يساوي ٥٤٠ درجة.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "20d7472eb8bf01cb",
-    "q": "الوتر هو أطول أضلاع المثلث القائم.",
-    "a": "True",
+    "id": "743a65687a4df275",
+    "q": "صح أم خطأ: الوتر هو أطول أضلاع المثلث القائم.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "cee5768c1c08db1b",
-    "q": "للمكعب اثنا عشر حرفًا.",
-    "a": "True",
+    "id": "af3da312dc1d8302",
+    "q": "صح أم خطأ: للمكعب اثنا عشر حرفًا.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "3a45597ca3060b63",
-    "q": "الأخطبوط من الرخويات.",
-    "a": "True",
+    "id": "4a495933fad33e2e",
+    "q": "صح أم خطأ: الأخطبوط من الرخويات.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "d25daf0e8256253a",
-    "q": "يحتاج الصوت إلى وسط مادي للانتقال.",
-    "a": "True",
+    "id": "a19cf193bb513ea6",
+    "q": "صح أم خطأ: يحتاج الصوت إلى وسط مادي للانتقال.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "32a1eaa53a838cd2",
-    "q": "خلايا الدم الحمراء البشرية الناضجة لا تحتوي على نواة.",
-    "a": "True",
+    "id": "c3a200c8e3e99cc9",
+    "q": "صح أم خطأ: خلايا الدم الحمراء البشرية الناضجة لا تحتوي على نواة.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "6e15e728a7d5b94a",
-    "q": "كل مربع مستطيل، لكن ليس كل مستطيل مربعًا.",
-    "a": "True",
+    "id": "58dbcaac0249923d",
+    "q": "صح أم خطأ: كل مربع مستطيل، لكن ليس كل مستطيل مربعًا.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "626b076615429830",
-    "q": "العدد صفر عدد زوجي.",
-    "a": "True",
+    "id": "639b8031a98c75d9",
+    "q": "صح أم خطأ: العدد صفر عدد زوجي.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "9088e05738f96f0d",
-    "q": "كوكب الزهرة أقرب إلى الشمس من الأرض.",
-    "a": "True",
+    "id": "7ebb4895536a12f9",
+    "q": "صح أم خطأ: كوكب الزهرة أقرب إلى الشمس من الأرض.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "4b972782924188e0",
-    "q": "النيتروجين أكثر الغازات وفرة في الغلاف الجوي للأرض.",
-    "a": "True",
+    "id": "0a58f355850f2b4e",
+    "q": "صح أم خطأ: النيتروجين أكثر الغازات وفرة في الغلاف الجوي للأرض.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
-    "id": "c9dde07a636ffc74",
-    "q": "في الدائرة، طول القطر يساوي ضعفي نصف القطر.",
-    "a": "True",
+    "id": "c4c25ffdbb02dc9c",
+    "q": "صح أم خطأ: في الدائرة، طول القطر يساوي ضعفي نصف القطر.",
+    "a": "صح",
     "category": "truefalse",
     "difficulty": "medium",
-    "aliases": [],
-    "source": "البنك الأصلي — يحتاج مراجعة تحريرية مستقلة"
+    "aliases": [
+      "صحيح",
+      "صواب",
+      "true"
+    ],
+    "source": "محتوى أصلي"
   },
   {
     "id": "55ac88234ff33930",
@@ -3985,9 +4113,9 @@
     "letter": "ي"
   },
   {
-    "id": "4e740d8691209dc3",
-    "q": "حيوان ذو خرطوم طويل؟",
-    "a": "أفيال",
+    "id": "a6d8ba59ce5bf2eb",
+    "q": "حيوان صغير طويل الأذنين يقفز؟",
+    "a": "أرنب",
     "category": "حروف",
     "difficulty": "easy",
     "aliases": [],
@@ -3995,9 +4123,9 @@
     "letter": "ا"
   },
   {
-    "id": "25a221587174003a",
-    "q": "فاكهة صفراء أو خضراء تبدأ بحرف الألف وتشتهر بحموضتها؟",
-    "a": "أترج",
+    "id": "7876170c01bc474a",
+    "q": "عضو نسمع به الأصوات؟",
+    "a": "أذن",
     "category": "حروف",
     "difficulty": "easy",
     "aliases": [],

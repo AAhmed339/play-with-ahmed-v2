@@ -16,7 +16,7 @@ python -m http.server 8080
 
 القائد يجب أن يبقي صفحة غرفته مفتوحة. كل جلسة متصفح تستخدم هوية مجهولة منفصلة؛ لا يلزم حساب ChatGPT. الغرف والبيانات الخاصة محمية بواسطة `firebase.rules.json`، والقواعد تُنشر بصورة مستقلة عن GitHub Pages.
 
-[تفاصيل التنفيذ والحدود](docs/IMPLEMENTATION.md) · [الاختبارات](tests/engines.test.js)
+[تقرير التنفيذ والاختبارات والحدود المتبقية](docs/TEST-REPORT.md) · [تفاصيل البنية](docs/IMPLEMENTATION.md) · [الاختبارات](tests/engines.test.js)
 
 لا أسرار إدارية في المستودع. إعداد Firebase العام ليس مفتاح خدمة خاصًا.
 

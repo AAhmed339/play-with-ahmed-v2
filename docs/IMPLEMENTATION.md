@@ -26,5 +26,5 @@
 المصدر: https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON
 
 ## الاختبارات
-تفاصيل النتائج في tests/ و docs/live-security-results.json. تشغيل: npm test.
+تفاصيل النتائج في docs/TEST-REPORT.md و tests/ و docs/live-security-results.json. تشغيل: npm test.
 الاختبارات البرمجية لا تعني اختبار جميع الهواتف الحقيقية. يُسجل اختبار المتصفح والمحاكاة منفصلًا في تقرير التسليم.

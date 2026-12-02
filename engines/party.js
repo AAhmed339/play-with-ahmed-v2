@@ -2511,8 +2511,9 @@ var x = {
     return 6371 * 2 * Math.asin(Math.sqrt(Math.min(1, r)));
   };
 function R(room,key,pool) {
+ if(!pool.length)A('لا توجد أسئلة لهذا التصنيف. اختر تصنيفًا آخر.');
  const hasLevels=pool.some(q=>q&&typeof q==='object'&&q.difficulty);
- if(hasLevels){const filtered=pool.filter(q=>(q.difficulty||'medium')===(room.difficulty||'medium'));if(filtered.length)pool=filtered;}
+ if(hasLevels){const filtered=pool.filter(q=>(q.difficulty||'medium')===(room.difficulty||'medium'));if(!filtered.length)A('لا توجد أسئلة لهذا التصنيف والمستوى. اختر تصنيفًا أو مستوى آخر.');pool=filtered;}
  room.used??={};const used=room.used[key]??=[];
  const choices=pool.filter((q,i)=>!used.includes(q.id||JSON.stringify(q)));
  if(!choices.length)A('انتهت الأسئلة غير المكررة لهذا الاختيار. غيّر التصنيف أو ابدأ جلسة جديدة.');
@@ -3609,3 +3610,7 @@ export { Q as POST };
 export {x as originalBank,S as catalog,z as createRoom,B as begin,J as apply,G as tick,X as view};
 
 S.unshift({id:'quiz',name:'أسئلة عامة',group:'معرفة',rules:'أسئلة متنوعة حسب المستوى والتصنيف. أول إجابة صحيحة تفوز، ويستطيع القائد تعديل النقاط.'});
+
+// Accessible familiar prompts for visitor sessions; retain the full original pool for other levels.
+for(const category of ['link','estimate','proverb','islamic','who','truefalse','family'])
+ x[category].slice(0,12).forEach(q=>q.difficulty='easy');
