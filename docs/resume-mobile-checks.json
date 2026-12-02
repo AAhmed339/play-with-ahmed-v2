@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-02",
+  "environment": "Chrome; same-origin iframe viewports, not physical iOS/Android",
+  "checks": [
+    {
+      "page": "index.html",
+      "width": 360,
+      "scroll": 340,
+      "client": 340
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "scroll": 370,
+      "client": 370
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "scroll": 748,
+      "client": 748
+    },
+    {
+      "page": "original-time.html",
+      "width": 360,
+      "scroll": 360,
+      "client": 360
+    },
+    {
+      "page": "original-time.html",
+      "width": 390,
+      "scroll": 370,
+      "client": 370
+    },
+    {
+      "page": "original-time.html",
+      "width": 768,
+      "scroll": 748,
+      "client": 748
+    },
+    {
+      "page": "original-letters.html",
+      "width": 360,
+      "scroll": 340,
+      "client": 340
+    },
+    {
+      "page": "original-letters.html",
+      "width": 390,
+      "scroll": 370,
+      "client": 370
+    },
+    {
+      "page": "original-letters.html",
+      "width": 768,
+      "scroll": 748,
+      "client": 748
+    },
+    {
+      "page": "original-party.html",
+      "width": 360,
+      "scroll": 340,
+      "client": 340
+    },
+    {
+      "page": "original-party.html",
+      "width": 390,
+      "scroll": 370,
+      "client": 370
+    },
+    {
+      "page": "original-party.html",
+      "width": 768,
+      "scroll": 748,
+      "client": 748
+    },
+    {
+      "page": "original-buzzers.html",
+      "width": 360,
+      "scroll": 340,
+      "client": 340
+    },
+    {
+      "page": "original-buzzers.html",
+      "width": 390,
+      "scroll": 370,
+      "client": 370
+    },
+    {
+      "page": "original-buzzers.html",
+      "width": 768,
+      "scroll": 748,
+      "client": 748
+    },
+    {
+      "page": "solo.html?game=letters",
+      "width": 360,
+      "scroll": 340,
+      "client": 340
+    },
+    {
+      "page": "solo.html?game=letters",
+      "width": 390,
+      "scroll": 370,
+      "client": 370
+    },
+    {
+      "page": "solo.html?game=letters",
+      "width": 768,
+      "scroll": 748,
+      "client": 748
+    },
+    {
+      "page": "solo.html?game=buzzers",
+      "width": 360,
+      "scroll": 340,
+      "client": 340
+    },
+    {
+      "page": "solo.html?game=buzzers",
+      "width": 390,
+      "scroll": 370,
+      "client": 370
+    },
+    {
+      "page": "solo.html?game=buzzers",
+      "width": 768,
+      "scroll": 748,
+      "client": 748
+    }
+  ]
+}
