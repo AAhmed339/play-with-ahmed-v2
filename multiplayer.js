@@ -1,9 +1,11 @@
+import {retryableTask} from './engines/retryable.js';
 import {MemoryDatabase,invoke,clean} from './engines/runtime.js';
 // Firebase is lazy-loaded so every local visitor game works fully offline.
-let connection,uid;const watched=new Map(),leaders=new Map();
+const loadFirebase=retryableTask(()=>import('./firebase-client.js'));
+let uid;const watched=new Map(),leaders=new Map();
 const ROOT='v2rooms';
 const decode=value=>typeof value==='string'?JSON.parse(value):value;
-async function connect(){if(!connection){connection=import('./firebase-client.js');}const f=await connection;uid=(await f.guest()).uid;return f}
+async function connect(){const f=await loadFirebase();uid=(await f.guest()).uid;return f}
 function failure(error,status=400){return {status,data:{error,...([403,404,410].includes(status)?{gone:true}:{})}}}
 function response(x){return Response.json(x.data,{status:x.status||200})}
 function publicResult(result){const x=clean(result);if(x.session)x.session.token=uid;if(x.token)x.token=uid;return x}
