@@ -1,0 +1,23 @@
+import {MemoryDatabase,invoke} from './engines/runtime.js';
+const kind=new URLSearchParams(location.search).get('game')==='buzzers'?'buzzers':'letters';
+const $=s=>document.getElementById(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db,code,host,players,view,selected=null,epoch=0;
+$('back').href='original-'+kind+'.html';$('title').textContent=kind==='letters'?'لعبة الحروف — جرّب لوحدك':'تحدي الأزرار — جرّب الألوان';document.body.classList.toggle('light',kind==='buzzers');
+async function call(body,token=host){const r=await invoke(kind,db,{code,token,event:crypto.randomUUID(),match:view?.match?.id,turn:view?.match?.turn,round:view?.round,...body});if(r.status!==200)throw Error(r.data.error);return r.data}
+async function start(){epoch++;db=new MemoryDatabase();players=[];const made=await call(kind==='letters'?{action:'create',name:'زائر',count:2,mode:'single',size:5}:{action:'create',name:'زائر',mode:'solo',count:8});code=made.session.code;host=made.session.token;const room=JSON.parse(db.records[code].data);room.difficulty='easy';room.solo=true;db.records[code].data=JSON.stringify(room);
+ for(let i=0;i<(kind==='letters'?2:8);i++){const p=await call({action:'join',name:'لاعب '+(i+1),team:i%2,color:i,joinKey:crypto.randomUUID()});players.push(p.session.token)}
+ view=await call({action:'start',round:1});$('notice').textContent='';draw();}
+function draw(){if(kind==='letters'){
+ const m=view.match;$('game').innerHTML=`<div class="board">${m.board.map((c,i)=>`<button class="hex ${c.owner!==null?'owned':''} ${m.selected===i?'selected':''}" data-cell="${i}" ${c.owner!==null||m.selected!==null||view.stage==='won'?'disabled':''} aria-label="الحرف ${c.letter}">${c.letter}</button>`).join('')}</div><section class="question">${view.stage==='won'?'<h2>أحسنت! أكملت المسار المتصل</h2>':m.question?`<h2>${esc(m.question.q)}</h2><form id="answer"><input id="value" aria-label="إجابتك" placeholder="اكتب الإجابة" autocomplete="off"><button>تحقق</button></form><p id="answer-status"></p><button id="reveal">كشف الحل</button><button id="skip">تجاوز السؤال</button>`:'اختر حرفًا ثم أكد اختيارك. صِل الأعلى بالأسفل.'}</section>`;
+ document.querySelectorAll('[data-cell]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.cell);$('confirm').showModal()});
+ if($('answer'))$('answer').onsubmit=async e=>{e.preventDefault();try{if(!view.match.holder)view=await call({action:'buzz'},players[0]);const old=view.match.selected;view=await call({action:'answer',value:$('value').value},players[0]);if(view.match.selected===old){$('answer-status').textContent='حاول مرة أخرى';const r=JSON.parse(db.records[code].data);r.match.attempted=[];db.records[code].data=JSON.stringify(r)}else{$('notice').textContent='إجابة صحيحة';draw()}}catch(err){$('notice').textContent=err.message}};
+ if($('reveal'))$('reveal').onclick=()=>{$('answer-status').textContent='الإجابة: '+view.match.question.a};
+ if($('skip'))$('skip').onclick=async()=>{const r=JSON.parse(db.records[code].data);r.match.selected=null;r.match.question=null;r.match.holder=null;r.match.deadline=null;r.match.turn=crypto.randomUUID();db.records[code].data=JSON.stringify(r);view=await call({action:'state'});draw()};
+ }else{
+ const colors=['#f04464','#3488ee','#eabd20','#55ba52','#9256ed','#ed56a8','#22b8c4','#f2833d'];$('game').innerHTML=`<div class="clock" id="clock">00.00</div><div class="buzzers">${colors.map((c,i)=>`<button class="buzzer" style="--c:${c}" data-buzz="${i}" ${view.order.some(p=>p.color===i)?'disabled':''}>${i+1}</button>`).join('')}</div><section class="question"><h2>ترتيب الضغطات</h2><ol>${view.order.map(p=>`<li>${esc(p.name)}</li>`).join('')}</ol><p>المس أحد الأزرار أو اضغط Space لتجربة الزر الأول.</p></section>`;document.querySelectorAll('[data-buzz]').forEach(b=>b.onpointerdown=async e=>{e.preventDefault();if(b.disabled)return;b.disabled=true;view=await call({action:'press'},players[Number(b.dataset.buzz)]);draw()});
+ }
+}
+$('yes').onclick=async()=>{$('confirm').close();try{view=await call({action:'select',cell:selected});draw()}catch(e){$('notice').textContent=e.message}};$('no').onclick=()=>$('confirm').close();$('restart').onclick=()=>start().catch(e=>$('notice').textContent=e.message);
+document.addEventListener('keydown',async e=>{if(kind!=='buzzers'||e.code!=='Space'||e.repeat||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;e.preventDefault();view=await call({action:'press'},players[0]);draw()});
+setInterval(()=>{if(kind==='buzzers'&&view?.timer&&$('clock'))$('clock').textContent=((view.timer.elapsed+(view.timer.started?Date.now()-view.timer.started:0))/1000).toFixed(2)},30);
+start().catch(e=>$('notice').textContent=e.message);

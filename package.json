@@ -1,0 +1,26 @@
+{
+  "name": "play-with-ahmed-v2",
+  "version": "1.0.0",
+  "description": "Play with Ahmed 2.0 \u2013 Interactive multiplayer games with online and offline modes, diverse questions, and guest access.",
+  "main": "firebase-client.js",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "format": "prettier --write engines/*.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AAhmed339/play-with-ahmed-v2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/AAhmed339/play-with-ahmed-v2/issues"
+  },
+  "homepage": "https://github.com/AAhmed339/play-with-ahmed-v2#readme",
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "prettier": "^3.10.1"
+  }
+}

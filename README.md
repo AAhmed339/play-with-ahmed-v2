@@ -1,2 +1,28 @@
-# play-with-ahmed-v2
-Play with Ahmed 2.0 – Interactive multiplayer games with online and offline modes, diverse questions, and guest access.
+# PLAY WITH AHMED
+
+الرابط المعتمد: https://aahmed339.github.io/play-with-ahmed-v2/
+
+أربع واجهات أصلية: تحدي الوقت، لعبة الحروف، لمّة أحمد، تحدي الأزرار.
+
+## تشغيل محلي
+
+```sh
+npm ci
+npm test
+python -m http.server 8080
+```
+
+افتح http://localhost:8080/ . تعمل تجارب الزائر دون إنشاء غرفة. انتظر اكتمال أول تنزيل قبل فصل الإنترنت. اللعب الجماعي يستخدم مشروع Firebase `play-with-ahmed` على الخطة المجانية.
+
+القائد يجب أن يبقي صفحة غرفته مفتوحة. كل جلسة متصفح تستخدم هوية مجهولة منفصلة؛ لا يلزم حساب ChatGPT. الغرف والبيانات الخاصة محمية بواسطة `firebase.rules.json`، والقواعد تُنشر بصورة مستقلة عن GitHub Pages.
+
+[تفاصيل التنفيذ والحدود](docs/IMPLEMENTATION.md) · [الاختبارات](tests/engines.test.js)
+
+لا أسرار إدارية في المستودع. إعداد Firebase العام ليس مفتاح خدمة خاصًا.
+
+نشر صفحات GitHub من فرع main، وتوليد قائمة التخزين دون اتصال بعد التغييرات:
+```sh
+python scripts/cache.py
+```
+
+نسخة احتياطية قبل العمل: فرع `backup/before-completion-2026-12-02` داخل المستودع نفسه.

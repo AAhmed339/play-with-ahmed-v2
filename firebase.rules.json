@@ -2,23 +2,55 @@
   "rules": {
     ".read": false,
     ".write": false,
-    "letterRooms": {
+    "v2rooms": {
       "$room": {
-        ".read": "auth != null && (data.child('host').val() === auth.uid || data.child('players').child(auth.uid).exists())",
-        "host": {
-          ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
-        },
-        "players": {
-          "$uid": {
-            ".write": "auth != null && auth.uid === $uid && root.child('letterRooms').child($room).child('host').exists()",
-            ".validate": "newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length <= 24"
+        "meta": {
+          ".read": "auth != null",
+          ".write": "auth != null && !data.exists() && newData.child('host').val() === auth.uid",
+          ".validate": "newData.hasChildren(['host','kind','createdAt']) && newData.child('host').isString() && newData.child('kind').isString() && newData.child('kind').val().matches(/^(time|letters|party|buzzers)$/) && newData.child('createdAt').val() === now",
+          "host": {},
+          "kind": {},
+          "createdAt": {},
+          "$other": {
+            ".validate": false
           }
         },
-        "state": {
-          ".write": "auth != null && root.child('letterRooms').child($room).child('host').val() === auth.uid"
+        "private": {
+          ".read": "auth != null && root.child('v2rooms').child($room).child('meta/host').val() === auth.uid",
+          ".write": "auth != null && root.child('v2rooms').child($room).child('meta/host').val() === auth.uid"
         },
-        "buzz": {
-          ".write": "auth != null && (root.child('letterRooms').child($room).child('host').val() === auth.uid || (!data.exists() && newData.child('uid').val() === auth.uid && root.child('letterRooms').child($room).child('players').child(auth.uid).exists() && root.child('letterRooms').child($room).child('state').child('open').val() === true && newData.child('round').val() === root.child('letterRooms').child($room).child('state').child('round').val()))"
+        "heartbeat": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('v2rooms').child($room).child('meta/host').val() === auth.uid"
+        },
+        "info": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('v2rooms').child($room).child('meta/host').val() === auth.uid"
+        },
+        "views": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && root.child('v2rooms').child($room).child('meta/host').val() === auth.uid"
+          }
+        },
+        "receipts": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && root.child('v2rooms').child($room).child('meta/host').val() === auth.uid"
+          }
+        },
+        "requests": {
+          ".read": "auth != null && root.child('v2rooms').child($room).child('meta/host').val() === auth.uid",
+          "$uid": {
+            ".write": "(auth != null && root.child('v2rooms').child($room).child('meta/host').val() === auth.uid) || (auth != null && auth.uid === $uid && root.child('v2rooms').child($room).child('meta').exists() && now < root.child('v2rooms').child($room).child('meta/createdAt').val() + 86400000 && newData.exists())",
+            ".validate": "newData.hasChildren(['id','body','at']) && newData.child('id').isString() && newData.child('id').val().length === 36 && newData.child('body').isString() && newData.child('body').val().length <= 150000 && newData.child('at').val() === now",
+            "id": {},
+            "body": {},
+            "at": {},
+            "$other": {
+              ".validate": false
+            }
+          }
         }
       }
     }

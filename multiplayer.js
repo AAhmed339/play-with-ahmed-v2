@@ -1,0 +1,100 @@
+import {MemoryDatabase,invoke,clean} from './engines/runtime.js';
+// Firebase is lazy-loaded so every local visitor game works fully offline.
+let connection,uid;const watched=new Map(),leaders=new Map();
+const ROOT='v2rooms';
+const decode=value=>typeof value==='string'?JSON.parse(value):value;
+async function connect(){if(!connection){connection=import('./firebase-client.js');}const f=await connection;uid=(await f.guest()).uid;return f}
+function failure(error,status=400){return {status,data:{error,...([403,404,410].includes(status)?{gone:true}:{})}}}
+function response(x){return Response.json(x.data,{status:x.status||200})}
+function publicResult(result){const x=clean(result);if(x.session)x.session.token=uid;if(x.token)x.token=uid;return x}
+async function watch(code){
+ if(watched.has(code))return watched.get(code);
+ const f=await connect(),w={view:null,error:null};watched.set(code,w);
+ f.onValue(f.ref(f.db,`${ROOT}/${code}/heartbeat`),s=>{w.heartbeat=s.val()});
+ w.off=f.onValue(f.ref(f.db,`${ROOT}/${code}/views/${uid}`),s=>{w.view=decode(s.val());if(w.view)window.dispatchEvent(new CustomEvent('game-state',{detail:w.view}));},e=>w.error=e);
+ return w;
+}
+async function runLeader(code,kind){
+ if(leaders.has(code))return;const f=await connect();const control={busy:false,queue:{},tick:null,lastPublish:0,lastHeartbeat:0};leaders.set(code,control);
+ const base=`${ROOT}/${code}`;
+ async function process(){
+  if(control.busy)return;control.busy=true;
+  try{
+   const snapshot=await f.get(f.ref(f.db,base+'/private'));if(!snapshot.exists())return;
+   let p=snapshot.val();const originalRecords=JSON.stringify(p.records);const mem=new MemoryDatabase(p.records||{}),record=mem.records[code];if(!record)return;
+   const commands=Object.entries(control.queue).filter(([,c])=>c).sort((a,b)=>a[1].at-b[1].at||a[1].id.localeCompare(b[1].id));
+   const patches={},processed=[];
+   for(const [sender,c] of commands){
+    if(p.receipts?.[sender]?.id===c.id){patches[`requests/${sender}`]=null;continue;}
+    let body;try{body=JSON.parse(c.body)}catch{body={}}
+    const state=JSON.parse(mem.records[code].data);const binding=p.members?.[sender];
+    let out;
+    if(!binding&&body.action!=='join')out=failure('انضم إلى الغرفة أولًا',403);
+    else if(body.action==='create')out=failure('الغرفة لها قائد بالفعل',403);
+    else if(body.action==='join'&&binding&&!state.players.find(x=>x.token===binding.token)?.removed){out=await invoke(kind,mem,{action:'state',code,token:binding.token});out.data={session:{code,token:binding.token},view:out.data};}
+    else {
+     // Never trust a client-supplied token, role, points, or server timestamp.
+     body={...body,code,token:sender===p.host?state.host:binding?.token,joinKey:binding?.token||crypto.randomUUID(),event:c.id};
+     out=await invoke(kind,mem,body);
+     if(out.status===200&&body.action==='join'){
+      const token=out.data.session?.token||out.data.token;p.members??={};p.members[sender]={token};
+     }
+    }
+    if(out.data.session)out.data.session.token=sender;if(out.data.token)out.data.token=sender;
+    p.receipts??={};p.receipts[sender]={id:c.id};patches[`receipts/${sender}`]=JSON.stringify({id:c.id,...clean(out)});patches[`requests/${sender}`]=null;processed.push([sender,c.id]);
+   }
+   // Tick game deadlines even when no participant is sending actions.
+   const state=JSON.parse(mem.records[code].data);await invoke(kind,mem,{action:'state',code,token:state.host});
+   if(!commands.length&&control.lastPublish&&originalRecords===JSON.stringify(mem.records)){if(Date.now()-control.lastHeartbeat>15000){await f.set(f.ref(f.db,base+'/heartbeat'),f.serverTimestamp());control.lastHeartbeat=Date.now()}return;}
+   for(const [member,binding]of Object.entries(p.members||{})){
+    const result=await invoke(kind,mem,{action:'state',code,token:binding.token});
+    patches[`views/${member}`]=JSON.stringify(clean(result.status===200?result.data:{code,gone:true,error:result.data.error}));
+   }
+   const info=await invoke(kind,mem,{action:'info',code});if(info.status===200)patches.info=JSON.stringify(clean(info.data));
+   p.records=mem.records;patches.private=clean(p);patches.heartbeat=f.serverTimestamp();
+   // One atomic commit: engine state, private views, and command receipts.
+   await f.update(f.ref(f.db,base),patches);control.lastPublish=Date.now();control.lastHeartbeat=Date.now();
+   for(const [sender,id]of processed)if(control.queue[sender]?.id===id)delete control.queue[sender];
+  }catch(e){window.dispatchEvent(new CustomEvent('game-network-error',{detail:e.message}));}finally{control.busy=false;}
+ }
+ // Web Locks prevents two leader tabs in this browser processing the same room.
+ const loop=async()=>{control.off=f.onValue(f.ref(f.db,base+'/requests'),s=>{control.queue=s.val()||{};void process()});control.tick=setInterval(process,1000);await new Promise(()=>{});};
+ if(navigator.locks)navigator.locks.request('ahmed-leader-'+code,loop);else void loop();
+}
+async function perform(kind,body){
+ const f=await connect();
+ if(body.action==='create'){
+  const mem=new MemoryDatabase(),out=await invoke(kind,mem,body);if(out.status!==200)return out;
+  const code=out.data.session?.code||out.data.code,token=out.data.session?.token||out.data.token;
+  const meta={host:uid,kind,createdAt:f.serverTimestamp()};
+  const created=await f.runTransaction(f.ref(f.db,`${ROOT}/${code}/meta`),old=>old?undefined:meta,{applyLocally:false});
+  if(!created.committed)return failure('أعد المحاولة لإنشاء رمز جديد');
+  await f.set(f.ref(f.db,`${ROOT}/${code}/private`),clean({host:uid,records:mem.records,members:{[uid]:{token}},receipts:{}}));
+  await runLeader(code,kind);await watch(code);return {...out,data:publicResult(out.data)};
+ }
+ const code=String(body.code||'');if(!/^\d{6}$/.test(code))return failure('اكتب رمز الغرفة المكون من ستة أرقام');
+ const meta=(await f.get(f.ref(f.db,`${ROOT}/${code}/meta`))).val();
+ if(!meta||meta.kind!==kind)return failure('الغرفة غير موجودة لهذه اللعبة',404);
+ if(Date.now()-meta.createdAt>86400000)return failure('انتهت صلاحية الغرفة',410);
+ if(meta.host===uid)await runLeader(code,kind);
+ if(body.action==='info'){const info=decode((await f.get(f.ref(f.db,`${ROOT}/${code}/info`))).val());return info?{status:200,data:info}:failure('انتظر تجهيز الغرفة من القائد');}
+ const w=await watch(code);
+ if(body.action==='state'){
+  if(!navigator.onLine)return failure('الاتصال منقطع. أعد الاتصال لاستئناف الغرفة.',503);
+  if(w.heartbeat&&Date.now()-w.heartbeat>45000)return failure('شاشة القائد غير متصلة حاليًا. ستستأنف الغرفة عند عودته.',503);
+  if(w.view)return {status:w.view.gone?403:200,data:w.view};
+  const snapshot=await f.get(f.ref(f.db,`${ROOT}/${code}/views/${uid}`));if(snapshot.exists())return {status:200,data:decode(snapshot.val())};
+ }
+ const id=crypto.randomUUID();const requestRef=f.ref(f.db,`${ROOT}/${code}/requests/${uid}`);
+ return await new Promise((resolve,reject)=>{
+  let off=()=>{},timer=setTimeout(()=>{off();reject(Error('لم يصل رد القائد بعد. تأكد أن شاشة القائد مفتوحة ومتصل بالإنترنت ثم أعد المحاولة.'))},18000);
+  off=f.onValue(f.ref(f.db,`${ROOT}/${code}/receipts/${uid}`),s=>{const val=decode(s.val());if(val?.id===id){clearTimeout(timer);off();resolve(val)}},e=>{clearTimeout(timer);off();reject(e)});
+  f.set(requestRef,{id,body:JSON.stringify(body),at:f.serverTimestamp()}).catch(e=>{clearTimeout(timer);off();reject(e)});
+ });
+}
+export function makeFetch(kind){let chain=Promise.resolve();return async(_url,options={})=>{
+ const body=JSON.parse(options.body||'{}');
+ const task=()=>perform(kind,body).then(response).catch(e=>response(failure(e.code==='PERMISSION_DENIED'?'إعدادات صلاحيات الغرف غير منشورة بعد.':e.message,503)));
+ // A start and stop are queued in capture order, not network completion order.
+ if(body.action==='state')return task();const result=chain.then(task,task);chain=result.catch(()=>{});return result;
+}}

@@ -1,0 +1,19 @@
+{
+  "passed": [
+    "create own room",
+    "host private write",
+    "player cannot read private roles",
+    "player cannot overwrite score/state",
+    "player cannot replace leader",
+    "host may publish private player view",
+    "player reads own view",
+    "player cannot read leader view",
+    "player cannot change view",
+    "player writes own request",
+    "player cannot impersonate other sender",
+    "player cannot read others requests",
+    "unauthenticated cannot read room meta"
+  ],
+  "date": "2026-12-02",
+  "environment": "production Firebase, disposable new identities; no existing game data touched"
+}
