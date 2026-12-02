@@ -12,10 +12,11 @@ old=json.loads(Path('assets/original-bank.json').read_text())
 for cat,items in old.items():
  for index,x in enumerate(items):
   if isinstance(x,dict) and x.get('q') and isinstance(x.get('a'),(str,int,float)):
+   question=x['q'] + (' التلميحات: '+ '؛ '.join(x['clues']) if x.get('clues') else '')
    level='easy' if cat in ['link','estimate','proverb','islamic','who','truefalse','family'] and index<12 else x.get('difficulty','medium')
    if isinstance(x['a'],bool):
-    add('صح أم خطأ: '+x['q'],'صح' if x['a'] else 'خطأ',cat,level,['صحيح','صواب','true'] if x['a'] else ['خاطئ','غلط','false'])
-   else:add(x['q'],x['a'],cat,level,x.get('aliases',[]),source='البنك الأصلي — يحتاج مراجعة تحريرية مستقلة')
+    add('صح أم خطأ: '+question,'صح' if x['a'] else 'خطأ',cat,level,['صحيح','صواب','true'] if x['a'] else ['خاطئ','غلط','false'])
+   else:add(question,x['a'],cat,level,x.get('aliases',[]),source='البنك الأصلي — يحتاج مراجعة تحريرية مستقلة')
 for x in json.loads(Path('scripts/data/huroof-bank.json').read_text()):add(x['q'],x['a'],'حروف','medium',x.get('aliases',[]),x['letter'])
 # Two approachable clues for each of the 28 letters. Definite article is ignored.
 rows='''ا|حيوان صغير طويل الأذنين يقفز؟|أرنب|عضو نسمع به الأصوات؟|أذن
