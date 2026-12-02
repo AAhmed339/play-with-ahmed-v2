@@ -73,13 +73,10 @@ function c(e, t, n) {
       s = Math.floor(o / t),
       c = o % t;
     if (n === 0 ? s === t - 1 : c === t - 1) return a;
+    // Odd rows are shifted right by half a cell, matching the SVG board.
     for (let [o, l] of [
-      [-1, 0],
-      [1, 0],
-      [0, -1],
-      [0, 1],
-      [-1, 1],
-      [1, -1],
+      [0, -1], [0, 1], [-1, 0], [1, 0],
+      [-1, s % 2 ? 1 : -1], [1, s % 2 ? 1 : -1],
     ]) {
       let u = s + o,
         d = c + l,
