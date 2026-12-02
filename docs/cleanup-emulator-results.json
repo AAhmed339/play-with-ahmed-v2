@@ -1,0 +1,17 @@
+{
+  "environment": "Firebase RTDB emulator 4.11.2; isolated demo namespace",
+  "passed": [
+    "active old room protected",
+    "young abandoned room protected",
+    "other owner cannot clean",
+    "unauthenticated cannot clean",
+    "expired stale owner can clean",
+    "expired no heartbeat owner can clean",
+    "fresh heartbeat protects cleanup race",
+    "cleanup rejected after heartbeat resumed",
+    "leader cannot forge old heartbeat",
+    "player cannot write heartbeat",
+    "other project root protected",
+    "cannot enumerate rooms"
+  ]
+}

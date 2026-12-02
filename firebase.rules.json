@@ -21,7 +21,8 @@
         },
         "heartbeat": {
           ".read": "auth != null",
-          ".write": "auth != null && root.child('v2rooms').child($room).child('meta/host').val() === auth.uid"
+          ".write": "auth != null && root.child('v2rooms').child($room).child('meta/host').val() === auth.uid",
+          ".validate": "newData.isNumber() && newData.val() === now"
         },
         "info": {
           ".read": "auth != null",
@@ -51,7 +52,8 @@
               ".validate": false
             }
           }
-        }
+        },
+        ".write": "auth != null && data.child('meta/host').val() === auth.uid && !newData.exists() && data.child('meta/createdAt').isNumber() && now >= data.child('meta/createdAt').val() + 86400000 && (!data.child('heartbeat').exists() || now > data.child('heartbeat').val() + 3600000)"
       }
     }
   }
