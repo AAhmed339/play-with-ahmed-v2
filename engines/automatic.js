@@ -46,6 +46,7 @@ export async function automaticTick(kind,db,code,invoke,now=Date.now()){
   room=get();a=room.automatic;if(r.status!==200)throw Error(r.data.error);return r;
  };
  const players=()=>room.players.filter(p=>!p.removed);
+ if(!players().length){room.closed=true;save();return}
  try{
   if(['lobby','done'].includes(a.phase)){
    const ps=players();if(ps.length!==a.capacity||!ps.every(p=>a.ready.includes(p.id)))return;

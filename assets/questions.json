@@ -4363,7 +4363,10 @@
     "a": "برتقال",
     "category": "حروف",
     "difficulty": "easy",
-    "aliases": [],
+    "aliases": [
+      "برتقالة",
+      "البرتقالة"
+    ],
     "source": "محتوى أصلي",
     "letter": "ب"
   },

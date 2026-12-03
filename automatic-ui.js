@@ -3,14 +3,14 @@ const kind=location.pathname.match(/original-(time|letters|party|buzzers)\.html/
 if(kind){
  const fetchGame=makeFetch(kind);let state,busy=false,last='',panel;
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
- async function send(action,extra={}){if(busy)return;busy=true;try{const r=await fetchGame('',{body:JSON.stringify({action,code:state.code,generation:state.automatic.generation,...extra})});const v=await r.json();if(!r.ok)throw Error(v.error);render(v)}catch(e){panel.querySelector('[role=status]').textContent=e.message}finally{busy=false}}
+ async function send(action,extra={}){if(busy)return;busy=true;try{const r=await fetchGame('',{body:JSON.stringify({action,code:state.code,generation:state.automatic.generation,...extra})});const v=await r.json();if(!r.ok)throw Error(v.error)}catch(e){panel.querySelector('[role=status]').textContent=e.message}finally{busy=false}}
  function render(v){if(!v.automatic)return;state=v;const a=v.automatic,key=JSON.stringify(a);if(last===key)return;last=key;
   panel??=document.body.insertBefore(el('section'),document.body.firstChild);panel.id='automatic-panel';panel.style.cssText='max-width:960px;margin:16px auto;padding:16px;border:2px solid #9a7bd3;border-radius:16px;background:#221a37;color:white;font:16px system-ui;position:relative;z-index:2';panel.replaceChildren();
   panel.append(el('h2','اللعب دون قائد — غرفة '+v.code));
   const link=el('a','رابط دعوة اللاعبين');link.href=location.origin+location.pathname+'?room='+v.code;link.style.color='#d2ff86';panel.append(link);
   const copy=el('button','نسخ الرابط');copy.onclick=async()=>{try{await navigator.clipboard.writeText(link.href);copy.textContent='تم النسخ'}catch{const input=el('input');input.value=link.href;panel.append(input);input.select()}};panel.append(copy);
   panel.append(el('p',`${a.players.length} / ${a.capacity} لاعبين • ${a.phase==='playing'?'الجولة جارية':a.phase==='done'?'انتهت الجولة':'بانتظار اكتمال المشاركين'}`));
-  const names=el('p');names.textContent=a.players.map(p=>p.name+(a.ready.includes(p.id)?' ✓':'')).join(' • ');panel.append(names);
+  const names=el('p');names.textContent=a.players.map(p=>p.name+(a.scores[p.id]?' ('+a.scores[p.id]+' نقطة)':'')+(a.ready.includes(p.id)?' ✓':'')).join(' • ');panel.append(names);
   if(a.phase!=='playing'){
    const ready=el('button',a.ready.includes(a.me)?'أنت جاهز ✓':'جاهز للجولة');ready.disabled=a.ready.includes(a.me);ready.onclick=()=>send('autoReady');panel.append(ready);
   }

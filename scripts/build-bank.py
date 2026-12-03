@@ -217,6 +217,8 @@ for n in range(2,52):
  add(f'مربع طول ضلعه {n} سم. ما مساحته بالسنتيمتر المربع؟',n*n,'هندسة','medium',source='قانون مساحة المربع')
 for n in range(2,22):add(f'مثلث قائم طول ضلعين قائمتين فيه {3*n} و{4*n} سم. كم طول الوتر بالسنتيمتر؟',5*n,'هندسة','hard',source='نظرية فيثاغورس')
 assert len(out)>=1000,len(out)
+for question in out:
+ if question['a']=='برتقال': question['aliases']=list(dict.fromkeys(question['aliases']+['برتقالة','البرتقالة']))
 Path('assets/questions.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
 Path('assets/questions.js').write_text('export default '+json.dumps(out,ensure_ascii=False)+';\n')
 print('Questions:',len(out),'Letter:',sum('letter' in x for x in out))

@@ -62,6 +62,8 @@ async function runLeader(code,kind,expiresAt=Date.now()+86400000){
    for(const [member,binding]of Object.entries(p.members||{})){
     const result=await invoke(kind,mem,{action:'state',code,token:binding.token});
     patches[`views/${member}`]=JSON.stringify(clean(result.status===200?result.data:{code,gone:true,error:result.data.error}));
+    // Receipts must not roll the UI back to the state before an automatic transition.
+    if(state.automatic&&result.status===200&&patches[`receipts/${member}`]){const receipt=JSON.parse(patches[`receipts/${member}`]);if(receipt.status===200){if(receipt.data.view)receipt.data.view=result.data;else if(receipt.data.code)receipt.data=result.data;patches[`receipts/${member}`]=JSON.stringify(receipt)}}
    }
    const info=await invoke(kind,mem,{action:'info',code});if(info.status===200)patches.info=JSON.stringify(clean(info.data));
    p.records=mem.records;patches.private=clean(p);patches.heartbeat=f.serverTimestamp();
@@ -101,7 +103,7 @@ async function perform(kind,body){
  const w=await watch(code);
  if(body.action==='state'){
   if(!navigator.onLine)return failure('الاتصال منقطع. أعد الاتصال لاستئناف الغرفة.',503);
-  if(w.heartbeat&&Date.now()-w.heartbeat>45000)return failure('شاشة القائد غير متصلة حاليًا. ستستأنف الغرفة عند عودته.',503);
+  if(w.heartbeat&&Date.now()-w.heartbeat>45000)return failure(w.view?.automatic?'متصفح منشئ الغرفة غير متصل. تستأنف المعالجة عند عودته إلى الجلسة نفسها.':'شاشة القائد غير متصلة حاليًا. ستستأنف الغرفة عند عودته.',503);
   if(w.view)return {status:w.view.gone?403:200,data:w.view};
   const snapshot=await f.get(f.ref(f.db,`${ROOT}/${code}/views/${uid}`));if(snapshot.exists())return {status:200,data:decode(snapshot.val())};
  }

@@ -17,7 +17,7 @@ async function invokeUnlocked(kind,db,body){
  let autoConfig;
  try{if(body.action==='create'&&body.automatic)autoConfig=automaticConfig(kind,body.automatic)}catch(e){return {status:400,data:{error:e.message}}}
  const before=db.records[body.code]&&JSON.parse(db.records[body.code].data);
- if(before?.automatic&&body.action==='join'&&before.teams&&kind!=='buzzers'&&before.mode!=='mafia'){
+ if(before?.automatic&&body.action==='join'&&before.teams&&before.mode!=='mafia'){
   const teams=before.teams.map(t=>({id:t.id,n:before.players.filter(p=>!p.removed&&p.team===t.id).length})).sort((a,b)=>a.n-b.n||a.id-b.id);body={...body,team:teams[0].id};
  }
  if(before?.automatic&&body.action==='join'&&before.players.filter(p=>!p.removed).length>=before.automatic.capacity&&!before.players.some(p=>p.token===body.joinKey))return {status:409,data:{error:'اكتمل العدد المحدد'}};
