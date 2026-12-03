@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "commit": "ca8035b73a0679c0e7bf6670f5261aed14aca66e",
+  "environment": "Connected Chrome; real Firebase; 20 anonymous independent identities",
+  "recordedFrom": "Observed diagnostics.html output in preceding work session, preserved at resume; not rerun",
+  "passed": [
+    "20 independent participants joined",
+    "20 real-time presses recorded",
+    "duplicate press does not create extra rank",
+    "reset and reinstate preserve players",
+    "network delay test: first arrival wins, not earliest intention",
+    "leader transport disconnect/reconnect restores pending press exactly once",
+    "timer result reaches leader",
+    "implausible future elapsed time rejected",
+    "first letter buzzer identifies participant",
+    "leader awards hex cell",
+    "20-player mafia started",
+    "player snapshot does not expose role map"
+  ],
+  "result": "COMPLETE — all live integration checks passed"
+}
