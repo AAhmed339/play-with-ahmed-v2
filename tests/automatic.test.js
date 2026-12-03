@@ -31,3 +31,4 @@ test('creative scoring requires unanimous agreement and rejects duplicate ballot
  await g.act(1,'autoJudge',{teams:[1]});await g.tick();assert.equal(g.room().round.stage,'done');assert.ok(g.room().teams.every(t=>t.score===0));
 });
 test('automatic time room closes after all players leave',async()=>{const g=await setup('time');await g.act(0,'leave');await g.act(1,'leave');await g.tick();assert.equal(g.room().closed,true)});
+test('orange singular is accepted as an explicit correct alternative without changing bank size',async()=>{const bank=(await import('../assets/questions.js')).default;assert.equal(bank.length,1186);assert.ok(bank.find(q=>q.q==='فاكهة حمضية لونها برتقالي؟').aliases.includes('برتقالة'))});

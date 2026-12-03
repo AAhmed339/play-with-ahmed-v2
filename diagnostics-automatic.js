@@ -35,3 +35,30 @@ document.getElementById('run').onclick=async()=>{
  log('COMPLETE — automatic live integration checks passed');
  }catch(e){goOnline(hostDb);log('FAIL '+e.stack)}
 };
+document.getElementById('mafia-run').onclick=async()=>{
+ document.getElementById('mafia-run').disabled=true;output.textContent='RUNNING automatic mafia\n';
+ try{
+ const peers=[];for(let i=0;i<4;i++)peers.push(await actor('مافيا '+i));const fetcher=makeFetch('party');
+ const created=await hostCall(fetcher,{action:'create',name:'مشارك مافيا',mode:'mafia',capacity:5,count:2,automatic:{capacity:5,game:'mafia'}}),code=created.session.code;
+ for(const p of peers)await rpc(p,code,{action:'join',name:p.name});
+ await hostCall(fetcher,{action:'autoReady',code,generation:0});for(const p of peers)await rpc(p,code,{action:'autoReady',generation:0});
+ await waitView(peers[0],code,v=>v.round?.game==='mafia');
+ const call=(i,b)=>i===0?hostCall(fetcher,{code,...b}):rpc(peers[i-1],code,b);
+ const views=[];for(let i=0;i<5;i++)views.push(await call(i,{action:'state'}));
+ assert(views.every(v=>!v.host&&!v.round.roles&&v.round.myRole),'all five incl creator see only their allowed role');
+ const indices=Object.fromEntries(['mafia','doctor','detective','citizen'].map(role=>[role,views.findIndex(v=>v.round.myRole===role)]));
+ const victim=views[indices.citizen].me,mafiaId=views[indices.mafia].me;
+ for(const role of ['mafia','detective','doctor']){
+  let v;for(let n=0;n<80;n++){v=await call(indices[role],{action:'state'});if(v.round.phase===role)break;await sleep(250)}
+  await call(indices[role],{action:'mafiaChoose',round:v.round.id,step:v.round.step,value:role==='detective'?mafiaId:victim});
+ }
+ let current=await waitView(peers[0],code,v=>v.round.phase==='discussion');assert(current.round.dead.length===0,'automatic doctor protection resolves the night');
+ log('Waiting for automatic discussion deadline (60 seconds)');
+ for(let n=0;n<90;n++){await sleep(1000);current=await call(0,{action:'state'});if(current.round.phase==='vote')break}
+ assert(current.round.phase==='vote','day changes automatically to voting');
+ for(let i=0;i<5;i++)await call(i,{action:'mafiaVote',round:current.round.id,step:current.round.step,value:i===indices.mafia?victim:mafiaId});
+ current=await waitView(peers[0],code,v=>v.round.stage==='done');assert(current.round.winner==='citizen','votes eliminate mafia and declare citizen victory automatically');
+ for(let i=1;i<5;i++)await call(i,{action:'leave'});await call(0,{action:'leave'});
+ log('COMPLETE — automatic mafia through victory passed');
+ }catch(e){log('FAIL '+e.stack)}
+};
