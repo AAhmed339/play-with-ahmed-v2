@@ -353,8 +353,8 @@ function g(e, t, r) {
       .slice(0, 100);
     (i || n(`اكتب الإجابة`),
       c.log.unshift({ text: o.name + `: ` + i, team: o.team }),
-      !e.solo ? (c.pendingAnswer={player:o.id,name:o.name,value:i},true) : [c.question.a, ...(c.question.aliases || [])].some((e) => a(e) === a(i))
-        ? (e.solo ? m(e,o.team) : undefined)
+      !(e.solo||e.automatic) ? (c.pendingAnswer={player:o.id,name:o.name,value:i},true) : [c.question.a, ...(c.question.aliases || [])].some((e) => a(e) === a(i))
+        ? ((e.solo||e.automatic) ? m(e,o.team) : undefined)
         : (c.log.unshift({
             text: `إجابة غير صحيحة؛ الفرصة للفريق الآخر`,
             team: o.team,

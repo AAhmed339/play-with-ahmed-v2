@@ -78,4 +78,4 @@ $('round').onclick=()=>{if(state.open)confirm('جولة جديدة','سيُمس�
 async function copy(text,b){try{await navigator.clipboard.writeText(text);const old=b.textContent;b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent=old,1400)}catch{window.prompt('انسخ الرابط أو الرمز',text)}}$('copyCode').onclick=()=>copy(state.code,$('copyCode'));$('invite').onclick=()=>copy(location.origin+location.pathname+'?room='+state.code,$('invite'));
 setInterval(sync,250);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});const room=new URLSearchParams(location.search).get('room');if(session){message('جارٍ استعادة الغرفة…');sync().then(()=>message(''))}else if(room){$('roomCode').value=room;show('join');lookup()}
 })();
-</script><script src="./enhancements.js" defer></script></body></html>
+</script><script src="./enhancements.js" defer></script><script type="module" src="automatic-ui.js"></script></body></html>

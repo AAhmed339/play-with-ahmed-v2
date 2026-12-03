@@ -404,7 +404,7 @@ function b(e, t, n) {
     phase: e.phase,
     cycle: e.cycle,
     step: e.step,
-    deadline: null,
+    deadline: e.autoDeadline ?? null,
     participants: e.participants,
     dead: e.dead,
     mafiaCount: e.mafiaCount,
@@ -2864,6 +2864,31 @@ function W(e) {
     `اكتمل احتساب النتائج`,
   );
 }
+// Automatic moderation uses the same role secrecy, vote counting and victory rules.
+function automaticMafia(room,now){
+ const r=room.round;if(!room.automatic||r.stage==='done')return false;
+ const key=r.cycle+':'+r.step+':'+r.phase;
+ if(r.autoKey!==key){r.autoKey=key;r.autoDeadline=now+60000;return true}
+ const living=f(r),expired=now>=r.autoDeadline;
+ if(r.phase==='vote'){
+  if(expired){v(room);return true}return false;
+ }
+ if(r.phase==='discussion'){
+  if(!expired)return false;
+  y(room,{action:'mafiaNext',step:r.step},null,true);return true;
+ }
+ const ready=r.phase==='mafia'
+  ? living.filter(id=>r.roles[id]==='mafia').every(id=>r.night.mafia?.[id])&&new Set(Object.values(r.night.mafia||{})).size===1
+  : !!r.night[r.phase];
+ if(ready){y(room,{action:'mafiaNext',step:r.step},null,true);return true}
+ if(!expired)return false;
+ // Missing night choices abstain. Never fabricate a player's vote or role action.
+ if(r.phase==='mafia'){
+  r.night.mafia={};r.phase=living.some(id=>r.roles[id]==='detective')?'detective':living.some(id=>r.roles[id]==='doctor')?'doctor':'dawn';
+ }else if(r.phase==='detective')r.phase=living.some(id=>r.roles[id]==='doctor')?'doctor':'dawn';
+ else if(r.phase==='doctor')r.phase='dawn';
+ r.step++;if(r.phase==='dawn')g(room);return true;
+}
 function G(e, t) {
   let n = e.round;
   return n?.game === `guess`
@@ -2871,7 +2896,7 @@ function G(e, t) {
       ? (o(e, null, `انتهت الدقائق العشر دون تخمين صحيح`), !0)
       : !1
     : n?.game === `mafia`
-      ? !1
+      ? automaticMafia(e,t)
       : n && [`play`, `vote`, `challenge`].includes(n.stage) && t >= n.deadline
         ? [`spy`, `invent`].includes(n.game) && n.stage === `play`
           ? (K(e, t), !0)

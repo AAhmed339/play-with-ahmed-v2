@@ -187,4 +187,4 @@ setInterval(()=>{
 const code=new URLSearchParams(location.search).get('room');if(session)sync();else if(code){$('roomInput').value=code;show('join')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 })();
-</script><script src="./enhancements.js" defer></script></body></html>
+</script><script src="./enhancements.js" defer></script><script type="module" src="automatic-ui.js"></script></body></html>

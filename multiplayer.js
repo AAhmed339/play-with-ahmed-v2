@@ -1,3 +1,4 @@
+import {automaticTick} from './engines/automatic.js';
 import {retryableTask} from './engines/retryable.js';
 import {liveValueCache} from './engines/live-value.js';
 import {timingError} from './engines/room-safety.js';
@@ -41,7 +42,7 @@ async function runLeader(code,kind,expiresAt=Date.now()+86400000){
     else if(body.action==='join'&&binding&&!state.players.find(x=>x.token===binding.token)?.removed){out=await invoke(kind,mem,{action:'state',code,token:binding.token});out.data={session:{code,token:binding.token},view:out.data};}
     else {
      // Never trust a client-supplied token, role, points, or server timestamp.
-     body={...body,code,token:sender===p.host?state.host:binding?.token,joinKey:binding?.token||crypto.randomUUID(),event:c.id};
+     body={...body,code,token:sender===p.host&&!state.automatic?state.host:binding?.token,joinKey:binding?.token||crypto.randomUUID(),event:c.id};
      const invalidTime=kind==='time'?timingError(p.timing?.[sender],body,c.at):null;
      out=invalidTime?failure(invalidTime):await invoke(kind,mem,body);
      if(kind==='time'&&out.status===200&&['start','hostStart'].includes(body.action)){
@@ -56,6 +57,7 @@ async function runLeader(code,kind,expiresAt=Date.now()+86400000){
    }
    // Tick game deadlines even when no participant is sending actions.
    const state=JSON.parse(mem.records[code].data);await invoke(kind,mem,{action:'state',code,token:state.host});
+   await automaticTick(kind,mem,code,invoke);
    if(!commands.length&&control.lastPublish&&originalRecords===JSON.stringify(mem.records)){if(state.closed){control.stop?.();return}if(Date.now()-control.lastHeartbeat>15000){await f.set(f.ref(f.db,base+'/heartbeat'),f.serverTimestamp());control.lastHeartbeat=Date.now()}return;}
    for(const [member,binding]of Object.entries(p.members||{})){
     const result=await invoke(kind,mem,{action:'state',code,token:binding.token});

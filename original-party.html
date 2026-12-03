@@ -196,4 +196,4 @@ document.addEventListener('click',e=>{
  if(el.dataset.start){e.stopImmediatePropagation();startDemo(el.dataset.start);return;}
  if(el.dataset.action==='judge'){e.stopImmediatePropagation();show(`<h2>تقييم الأداء التجريبي</h2><p>اختيار النتيجة فقط؛ لا تُضاف نقاط.</p>${state.teams.map(t=>`<button data-award="${t.id}">${esc(t.name)}</button>`).join('')}<button data-award="none">إنهاء بلا فائز</button>`);}
 },true);
-</script><script src="./enhancements.js" defer></script></body></html>
+</script><script src="./enhancements.js" defer></script><script type="module" src="automatic-ui.js"></script></body></html>
