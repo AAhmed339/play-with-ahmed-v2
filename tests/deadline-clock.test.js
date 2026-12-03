@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {deadlineClock} from '../engines/deadline-clock.js';
+const view=(over={})=>({code:'123456',serverNow:1000,match:{id:'match',turn:'turn',holder:{player:'one',team:0},deadline:11000,remaining:10000,paused:false,...over}});
+test('cached polling never freezes or rewinds the letters countdown',()=>{let t=0;const c=deadlineClock(()=>t),v=view();c.accept(v);for(let i=1;i<=12;i++){t=i*1000;c.accept(v);assert.equal(c.read(),Math.max(0,10000-t))}});
+test('fresh but delayed snapshots cannot increase remaining time',()=>{let t=0;const c=deadlineClock(()=>t);c.accept(view());t=4000;c.accept({...view(),serverNow:2000});assert.equal(c.read(),6000)});
+test('pause freezes and resume continues without resetting to ten',()=>{let t=0;const c=deadlineClock(()=>t);c.accept(view());t=3000;c.accept({...view({paused:true,remaining:7000}),serverNow:4000});t=20000;assert.equal(c.read(),7000);c.accept({...view({deadline:28000}),serverNow:21000});t=22000;assert.equal(c.read(),5000)});
+test('a new answering team gets a new ten-second attempt',()=>{let t=0;const c=deadlineClock(()=>t);c.accept(view());t=11000;assert.equal(c.read(),0);c.accept({code:'123456',serverNow:12000,match:{...view().match,holder:{player:'two',team:1},deadline:22000}});assert.equal(c.read(),10000)});
