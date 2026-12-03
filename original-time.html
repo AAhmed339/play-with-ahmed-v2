@@ -115,7 +115,7 @@ function paintPlayer(){
  b.disabled=!!(waiting||saving);
  b.textContent=mode===3?'خمن الوقت':out?'تجاوزت الحد':sw.ended?'انتهت الجولة':saving?'تم الإيقاف':waiting?'انتظر':run?'إيقاف':'ابدأ';
  $('playerStage').textContent=stageName(mode);
- $('status').textContent=mode===3?(state.guess.state==='done'?'القائد أوقف المؤقت — خمّن الوقت شفهيًا':'انتظر القائد، ثم خمّن الوقت شفهيًا'):out?'تجاوزت حد السيف.':sw.ended?'بانتظار جولة جديدة من القائد':saving?'جارٍ تثبيت الوقت…':waiting?'المؤقت الآن عند '+sw.activeName:run?'اضغط للإيقاف وترك الدور للاعب آخر':'أكمل من وقت اللاعب السابق. يمكنك اللعب أكثر من مرة.';
+ $('status').textContent=mode===3?(state.guess.state==='done'?(state.automatic?'توقف المؤقت الآلي — اكتب تخمينك أعلى الصفحة':'القائد أوقف المؤقت — خمّن الوقت شفهيًا'):(state.automatic?'راقب المؤقت الآلي أعلى الصفحة':'انتظر القائد، ثم خمّن الوقت شفهيًا')):out?'تجاوزت حد السيف.':sw.ended?(state.automatic?'اضغط جاهز أعلى الصفحة للجولة التالية':'بانتظار جولة جديدة من القائد'):saving?'جارٍ تثبيت الوقت…':waiting?'المؤقت الآن عند '+sw.activeName:run?'اضغط للإيقاف وترك الدور للاعب آخر':'أكمل من وقت اللاعب السابق. يمكنك اللعب أكثر من مرة.';
  return;
  }
  $('playerStage').textContent=stageName(1);

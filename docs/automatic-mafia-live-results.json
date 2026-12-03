@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-03",
+  "browser": "Chrome extension, real Firebase, five independent identities",
+  "commit": "6d432c8be1b20c8c4a88ceed39d221229cb2ca38",
+  "output": "العودة للألعاب\nاختبار الغرف دون قائد\n\nينشئ غرفًا تجريبية مستقلة وهويات مجهولة لاختبار 20 لاعبًا. أبقِ هذه الصفحة مفتوحة حتى اكتمال الاختبار.\n\nتشغيل اختبار اللعب دون قائداختبار مافيا آلية حتى الفوز\nRUNNING automatic mafia\nPASS all five incl creator see only their allowed role\nPASS automatic doctor protection resolves the night\nWaiting for automatic discussion deadline (60 seconds)\nPASS day changes automatically to voting\nPASS votes eliminate mafia and declare citizen victory automatically\nCOMPLETE — automatic mafia through victory passed\n"
+}

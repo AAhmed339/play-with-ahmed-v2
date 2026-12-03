@@ -68,17 +68,17 @@ export async function automaticTick(kind,db,code,invoke,now=Date.now()){
    if(['won','champion'].includes(room.stage)){a.phase='done';save()}
   }else if(kind==='party'){
    if(room.round?.stage==='judge'){
-    a.judgeDeadline??=now+60000;const ps=players().filter(p=>room.round.participants.includes(p.id));
+    const newlyWaiting=!a.judgeDeadline;a.judgeDeadline??=now+60000;const ps=players().filter(p=>room.round.participants.includes(p.id));
     if(ps.every(p=>a.votes?.[p.id])||now>=a.judgeDeadline){
      // Agreement of both sides is required; absence or disagreement awards nobody.
      const teams=room.teams.filter(t=>ps.length&&ps.every(p=>a.votes?.[p.id]?.includes(t.id))).map(t=>t.id);
      save();await host('award',{teams});
-    }else save();
+    }else if(newlyWaiting)save();
    }
    if(room.round?.stage==='done'){a.phase='done';a.judgeDeadline=null;save()}
   }else if(kind==='buzzers'){
    if(room.order.length>=players().length||now>=a.deadline){
-    room.open=false;a.results=room.order.map(p=>({...p,value:p.rank}));
+    room.open=false;if(room.timer?.started!==null&&room.timer?.started!==undefined){room.timer.elapsed+=Math.max(0,now-room.timer.started);room.timer.started=null}a.results=room.order.map(p=>({...p,value:p.rank}));
     if(room.order[0])a.scores[room.order[0].id]=(a.scores[room.order[0].id]||0)+1;
     a.phase='done';save();
    }

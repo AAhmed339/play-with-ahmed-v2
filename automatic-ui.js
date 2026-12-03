@@ -4,7 +4,7 @@ if(kind){
  const fetchGame=makeFetch(kind);let state,busy=false,last='',panel;
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
  async function send(action,extra={}){if(busy)return;busy=true;try{const r=await fetchGame('',{body:JSON.stringify({action,code:state.code,generation:state.automatic.generation,...extra})});const v=await r.json();if(!r.ok)throw Error(v.error)}catch(e){panel.querySelector('[role=status]').textContent=e.message}finally{busy=false}}
- function render(v){if(!v.automatic)return;state=v;const a=v.automatic,key=JSON.stringify(a);if(last===key)return;last=key;
+ function render(v){if(!v.automatic){panel?.remove();panel=null;last='';state=null;return}state=v;const a=v.automatic,key=JSON.stringify(a);if(last===key)return;last=key;
   panel??=document.body.insertBefore(el('section'),document.body.firstChild);panel.id='automatic-panel';panel.style.cssText='max-width:960px;margin:16px auto;padding:16px;border:2px solid #9a7bd3;border-radius:16px;background:#221a37;color:white;font:16px system-ui;position:relative;z-index:2';panel.replaceChildren();
   panel.append(el('h2','اللعب دون قائد — غرفة '+v.code));
   const link=el('a','رابط دعوة اللاعبين');link.href=location.origin+location.pathname+'?room='+v.code;link.style.color='#d2ff86';panel.append(link);

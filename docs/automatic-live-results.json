@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-03",
+  "browser": "Chrome extension, real Firebase",
+  "commit": "f9aedb196d8f7b5fe6e593ee0d488276bad5cfd6",
+  "output": "العودة للألعاب\nاختبار الغرف دون قائد\n\nينشئ غرفًا تجريبية مستقلة وهويات مجهولة لاختبار 20 لاعبًا. أبقِ هذه الصفحة مفتوحة حتى اكتمال الاختبار.\n\nتشغيل اختبار اللعب دون قائد\nRUNNING automatic rooms\n19 independent peers plus participating creator\nPASS creator participates among 20 players\nPASS automatic start after unanimous readiness\nPASS 20 presses incl creator; reconnect and duplicate preserve unique ranks\nPASS creator player cannot issue human-host reset\nPASS second round resets all twenty players\nPASS quiz answer validated and scored without host\nCOMPLETE — automatic live integration checks passed\n"
+}
